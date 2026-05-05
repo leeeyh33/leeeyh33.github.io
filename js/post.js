@@ -105,12 +105,12 @@ const loadPost = async () => {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
 
-  if (!slug) {
-    renderPostMessage(window.t("postPage.missingSlug"));
-    return;
-  }
-
   try {
+    if (!slug) {
+      renderPostMessage(window.t("postPage.missingSlug"));
+      return;
+    }
+
     const postIndexResponse = await fetch("./data/notes.json");
 
     if (!postIndexResponse.ok) {

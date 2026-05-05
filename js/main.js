@@ -5,6 +5,8 @@
 const pillMenu = document.querySelector(".pill-menu");
 const pillMenuHeader = document.querySelector(".pill-menu-header");
 const pillMenuLinks = document.querySelectorAll(".pill-menu-item");
+const navbarLinks = document.querySelectorAll(".site-navbar-link");
+const navigationLinks = [...pillMenuLinks, ...navbarLinks];
 const footerHomeLinks = document.querySelectorAll('.footer-link-icon-only[href="#home"]');
 const pageBackButton = document.querySelector(".page-back-button");
 const introReadIn = document.querySelector(".intro-read-in");
@@ -222,8 +224,8 @@ if (pillMenu && pillMenuHeader) {
   });
 }
 
-if (pillMenu && pillMenuLinks.length > 0) {
-  pillMenuLinks.forEach((link) => {
+if (navigationLinks.length > 0) {
+  navigationLinks.forEach((link) => {
     link.addEventListener("click", (event) => {
       const targetId = link.getAttribute("href");
 
@@ -240,7 +242,7 @@ if (pillMenu && pillMenuLinks.length > 0) {
           behavior: "smooth",
         });
 
-        if (pillMenu.classList.contains("open")) {
+        if (pillMenu?.classList.contains("open")) {
           pillMenu.classList.add("closing");
           pillMenu.setAttribute("aria-expanded", "false");
           pillMenuHeader?.setAttribute("aria-expanded", "false");
@@ -284,7 +286,7 @@ if (pillMenu && pillMenuLinks.length > 0) {
         block: "start",
       });
 
-      if (pillMenu.classList.contains("open")) {
+      if (pillMenu?.classList.contains("open")) {
         pillMenu.classList.add("closing");
         pillMenu.setAttribute("aria-expanded", "false");
         pillMenuHeader?.setAttribute("aria-expanded", "false");

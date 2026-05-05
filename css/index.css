@@ -97,7 +97,7 @@ button {
   position: absolute;
   top: 16px;
   left: 18px;
-  z-index: 20;
+  z-index: 950;
   text-decoration: none;
   border: none;
   background: transparent;
@@ -375,12 +375,81 @@ button {
 
 
 /* =========================
-   3. 主頁面 Footer
+   3. Navbar / Footer
    ========================= */
+
+.site-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  width: 100%;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(255, 255, 255, 0.82) 54%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  border-bottom: none;
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 68%, transparent 100%);
+}
+
+.site-navbar-icon {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(34, 34, 34, 0.86);
+  pointer-events: none;
+}
+
+.site-navbar-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.site-navbar-inner {
+  min-height: 72px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.site-navbar-link {
+  color: rgba(34, 34, 34, 0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    opacity 0.18s ease,
+    color 0.18s ease;
+}
+
+.site-navbar-link:hover {
+  opacity: 0.62;
+}
+
+.site-navbar-link:focus-visible {
+  outline: 2px solid rgba(95, 103, 114, 0.22);
+  outline-offset: 8px;
+  border-radius: 8px;
+}
 
 .site-footer {
   margin-top: 80px;
-  padding: 40px 20px 140px;
+  padding: 40px 20px 80px;
   background: rgba(34, 34, 34, 0.04);
 }
 
@@ -949,12 +1018,27 @@ button {
 
   .site-footer {
     margin-top: 56px;
-    padding: 32px 20px 140px;
+    padding: 32px 20px 80px;
   }
 
   .footer-inner {
     flex-direction: column;
     gap: 8px;
+  }
+
+  .site-navbar-inner {
+    min-height: 64px;
+    padding: 0 16px 10px;
+    gap: 18px;
+  }
+
+  .site-navbar-link {
+    font-size: 0.88rem;
+  }
+
+  .site-navbar-icon {
+    right: 16px;
+    height: 56px;
   }
 
   .pill-menu {

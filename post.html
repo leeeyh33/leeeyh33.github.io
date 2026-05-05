@@ -8,6 +8,20 @@
   <link rel="stylesheet" href="css/post.css?v=20260419b">
 </head>
 <body>
+  <header class="site-navbar">
+    <nav class="site-navbar-inner" data-i18n-aria-label="menu.mainNavigation" aria-label="主導航">
+      <a href="index.html" class="site-navbar-link"><span data-i18n="nav.home">首頁</span></a>
+      <a href="lab.html" class="site-navbar-link"><span data-i18n="nav.lab">實驗室</span></a>
+      <a href="notes.html" class="site-navbar-link"><span data-i18n="nav.notes">筆記</span></a>
+      <a href="#contact" class="site-navbar-link"><span data-i18n="nav.contact">聯絡我</span></a>
+    </nav>
+    <span class="site-navbar-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802" />
+      </svg>
+    </span>
+  </header>
+
   <a class="page-back-button" href="notes.html" data-i18n-aria-label="common.back" aria-label="返回">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="page-back-icon" aria-hidden="true">
       <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
@@ -58,34 +72,6 @@
       </li>
     </ul>
   </footer>
-
-  <div
-    class="pill-menu"
-    aria-expanded="false"
-    data-i18n-aria-label="menu.siteMenu"
-    aria-label="站點選單"
-  >
-    <button
-      class="pill-menu-header"
-      type="button"
-      aria-expanded="false"
-      aria-controls="pill-menu-content"
-    >
-      <span class="pill-menu-label" data-i18n="menu.label">選單</span>
-    </button>
-
-    <div
-      id="pill-menu-content"
-      class="pill-menu-content"
-    >
-      <nav class="pill-menu-list" data-i18n-aria-label="menu.mainNavigation" aria-label="主導航">
-        <a href="index.html" class="pill-menu-item"><span data-i18n="nav.home">首頁</span></a>
-        <a href="lab.html" class="pill-menu-item"><span data-i18n="nav.lab">實驗室</span></a>
-        <a href="notes.html" class="pill-menu-item"><span data-i18n="nav.notes">筆記</span></a>
-        <a href="#contact" class="pill-menu-item"><span data-i18n="nav.contact">聯絡我</span></a>
-      </nav>
-    </div>
-  </div>
 
   <script src="js/i18n.js?v=20260419b"></script>
   <script src="js/main.js?v=20260419b"></script>
