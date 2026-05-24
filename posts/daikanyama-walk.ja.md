@@ -6,7 +6,7 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3070.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3070.jpg"
   alt="代官山の街並み"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-1deg);"
 />
@@ -19,7 +19,7 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3082.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3082.jpg"
   alt="目黒川沿いの風景"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(1deg);"
 />
@@ -31,13 +31,13 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3126.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3126.jpg"
   alt="東京音楽大学付近"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-2deg);"
 />
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3133.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3133.jpg"
   alt="代官山の木造建築の街並み"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(3deg);"
 />

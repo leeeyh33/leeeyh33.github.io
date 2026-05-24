@@ -5,7 +5,10 @@
 const pillMenu = document.querySelector(".pill-menu");
 const pillMenuHeader = document.querySelector(".pill-menu-header");
 const pillMenuLinks = document.querySelectorAll(".pill-menu-item");
-const navbarLinks = document.querySelectorAll(".site-navbar-link");
+const languageMenu = document.querySelector(".language-menu");
+const languageMenuHeader = document.querySelector(".language-menu-header");
+const languageMenuOptions = document.querySelectorAll(".language-menu-option[data-lang]");
+const navbarLinks = document.querySelectorAll(".site-navbar-link, .site-navbar-brand");
 const navigationLinks = [...pillMenuLinks, ...navbarLinks];
 const footerHomeLinks = document.querySelectorAll('.footer-link-icon-only[href="#home"]');
 const pageBackButton = document.querySelector(".page-back-button");
@@ -15,6 +18,8 @@ const introReadInLinks = document.querySelectorAll(".intro-read-in-link[data-lan
 const homeNotesHighlight = document.querySelector("#home-notes-highlight");
 let closeTimerId = null;
 let closeCleanupTimerId = null;
+let languageCloseTimerId = null;
+let languageCloseCleanupTimerId = null;
 let homeNotesPosts = [];
 
 const readCssTimeMs = (element, variableName) => {
@@ -52,6 +57,58 @@ const closePillMenuImmediately = () => {
     window.clearTimeout(closeCleanupTimerId);
     closeCleanupTimerId = null;
   }
+};
+
+const clearLanguageMenuTimers = () => {
+  if (languageCloseTimerId) {
+    window.clearTimeout(languageCloseTimerId);
+    languageCloseTimerId = null;
+  }
+
+  if (languageCloseCleanupTimerId) {
+    window.clearTimeout(languageCloseCleanupTimerId);
+    languageCloseCleanupTimerId = null;
+  }
+};
+
+const closeLanguageMenuImmediately = () => {
+  if (!languageMenu) {
+    return;
+  }
+
+  languageMenu.classList.remove("open", "closing");
+  languageMenu.setAttribute("aria-expanded", "false");
+  languageMenuHeader?.setAttribute("aria-expanded", "false");
+  clearLanguageMenuTimers();
+};
+
+const closeLanguageMenuWithAnimation = () => {
+  if (!languageMenu || !languageMenu.classList.contains("open")) {
+    return;
+  }
+
+  const menuCloseDelayMs = readCssTimeMs(languageMenu, "--menu-close-delay");
+  const menuPanelExpandDurationMs = readCssTimeMs(languageMenu, "--menu-panel-expand-duration");
+  const languageCloseHideMs = readCssTimeMs(languageMenu, "--language-close-hide-delay");
+
+  clearLanguageMenuTimers();
+  languageMenu.classList.add("closing");
+  languageMenu.setAttribute("aria-expanded", "false");
+  languageMenuHeader?.setAttribute("aria-expanded", "false");
+
+  languageCloseTimerId = window.setTimeout(() => {
+    languageMenu.classList.remove("open");
+    languageCloseTimerId = null;
+  }, menuCloseDelayMs);
+
+  languageCloseCleanupTimerId = window.setTimeout(() => {
+    languageMenu.classList.remove("open");
+    languageMenu.classList.remove("closing");
+    languageCloseCleanupTimerId = null;
+  }, Math.min(
+    menuCloseDelayMs + menuPanelExpandDurationMs,
+    languageCloseHideMs + 20
+  ));
 };
 
 const syncIntroReadIn = () => {
@@ -102,6 +159,18 @@ const formatHomeHighlightDate = (dateString) => {
   return `${year}/${month}/${day}`;
 };
 
+const resolveAssetPath = (path) => {
+  if (!path) {
+    return "";
+  }
+
+  if (/^(?:https?:)?\/\//.test(path) || path.startsWith("data:")) {
+    return path;
+  }
+
+  return path.startsWith("/") ? `.${path}` : path;
+};
+
 const getLocalizedPostTitle = (post) => {
   if (post.title && typeof post.title === "object") {
     const locale = typeof window.getLocale === "function" ? window.getLocale() : "zh";
@@ -136,16 +205,19 @@ const renderHomeHighlights = () => {
 
   homeNotesHighlight.innerHTML = highlightedPosts.map((post) => {
     const localizedTitle = getLocalizedPostTitle(post);
+    const coverPath = resolveAssetPath(post.cover);
 
     return `
       <article class="home-note-card">
         <a class="home-note-card-link" href="./post.html?slug=${post.slug}">
           <div class="home-note-card-preview">
-            <img
-              src="${post.cover}"
-              alt="${typeof window.t === "function" ? window.t("notesPage.coverAlt", { title: localizedTitle }) : localizedTitle}"
-              class="home-note-card-image"
-            >
+            <div class="home-note-paper">
+              <img
+                src="${coverPath}"
+                alt="${typeof window.t === "function" ? window.t("notesPage.coverAlt", { title: localizedTitle }) : localizedTitle}"
+                class="home-note-card-image"
+              >
+            </div>
           </div>
           <h3 class="home-note-card-title">${localizedTitle}</h3>
           <p class="home-note-card-meta">${formatHomeHighlightDate(post.date)}</p>
@@ -221,6 +293,55 @@ if (pillMenu && pillMenuHeader) {
 
     pillMenu.setAttribute("aria-expanded", "true");
     pillMenuHeader.setAttribute("aria-expanded", "true");
+  });
+}
+
+if (languageMenu && languageMenuHeader) {
+  languageMenuHeader.addEventListener("click", () => {
+    const isOpen = languageMenu.classList.contains("open");
+    const isClosing = languageMenu.classList.contains("closing");
+
+    if (isOpen && !isClosing) {
+      closeLanguageMenuWithAnimation();
+      return;
+    }
+
+    clearLanguageMenuTimers();
+    languageMenu.classList.remove("closing");
+    languageMenu.classList.add("open");
+    languageMenu.setAttribute("aria-expanded", "true");
+    languageMenuHeader.setAttribute("aria-expanded", "true");
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!languageMenu.classList.contains("open") || languageMenu.contains(event.target)) {
+      return;
+    }
+
+    closeLanguageMenuWithAnimation();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+
+    closeLanguageMenuWithAnimation();
+  });
+}
+
+if (languageMenuOptions.length > 0) {
+  languageMenuOptions.forEach((button) => {
+    button.addEventListener("click", async () => {
+      const nextLocale = button.dataset.lang;
+
+      if (!nextLocale || typeof window.setLocale !== "function") {
+        return;
+      }
+
+      await window.setLocale(nextLocale);
+      closeLanguageMenuWithAnimation();
+    });
   });
 }
 
@@ -319,6 +440,7 @@ if (navigationLinks.length > 0) {
 
 window.addEventListener("pageshow", () => {
   closePillMenuImmediately();
+  closeLanguageMenuImmediately();
 });
 
 if (introReadIn) {

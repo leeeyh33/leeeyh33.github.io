@@ -6,7 +6,7 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3070.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3070.jpg"
   alt="Daikanyama"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-1deg);"
 />
@@ -19,7 +19,7 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3082.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3082.jpg"
   alt="Daikanyama"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(1deg);"
 />
@@ -30,13 +30,13 @@
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3126.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3126.jpg"
   alt="Daikanyama"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-2deg);"
 />
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3133.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3133.jpg"
   alt="Daikanyama"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(3deg);"
 />

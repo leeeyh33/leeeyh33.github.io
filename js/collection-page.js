@@ -27,7 +27,11 @@ window.createCollectionPage = ({
       return "./assets/images/cat.png";
     }
 
-    return cover;
+    if (/^(?:https?:)?\/\//.test(cover) || cover.startsWith("data:")) {
+      return cover;
+    }
+
+    return cover.startsWith("/") ? `.${cover}` : cover;
   };
 
   const getLocalizedTitle = (post) => {

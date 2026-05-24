@@ -57,7 +57,7 @@ window.applyTranslations = (root = document) => {
     }
   });
 
-  root.querySelectorAll(".language-option[data-lang]").forEach((element) => {
+  root.querySelectorAll(".language-option[data-lang], .language-menu-option[data-lang]").forEach((element) => {
     element.setAttribute("aria-pressed", String(element.dataset.lang === currentLocale));
   });
 };

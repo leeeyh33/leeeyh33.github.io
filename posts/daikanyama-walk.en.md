@@ -6,7 +6,7 @@ During spring break, I went to Tokyo by myself. This is Daikanyama.
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3070.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3070.jpg"
   alt="Daikanyama street"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-1deg);"
 />
@@ -19,7 +19,7 @@ I walked along the Meguro River for a while — it was really quiet and peaceful
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3082.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3082.jpg"
   alt="Meguro River"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(1deg);"
 />
@@ -31,13 +31,13 @@ I passed by the Tokyo College of Music.
 
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3126.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3126.jpg"
   alt="Tokyo College of Music"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(-2deg);"
 />
 
 <img
-  src="/assets/images/daikanyama-walk/IMG_3133.jpg"
+  src="./assets/images/daikanyama-walk/IMG_3133.jpg"
   alt="Daikanyama wooden buildings"
   style="display: block; width: 72%; margin: 42px auto; transform: rotate(3deg);"
 />
