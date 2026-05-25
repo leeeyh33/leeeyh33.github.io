@@ -281,17 +281,17 @@ button {
 .notes-brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 0;
 }
 
 .notes-brand-mark {
-  font-size: 1.9rem;
-  line-height: 1;
+  display: none;
 }
 
 .notes-brand-name {
-  font-size: 1rem;
-  line-height: 1;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
   color: rgba(34, 34, 34, 0.94);
 }
 
@@ -1084,7 +1084,7 @@ button {
 
 @media (max-width: 480px) {
   .page-back-button {
-    top: 24px;
+    top: 92px;
     left: 12px;
   }
 
@@ -1115,16 +1115,16 @@ button {
   }
 
   .notes-brand {
-    gap: 12px;
-    margin-left: 18px;
+    gap: 0;
+    margin-left: 0;
   }
 
   .notes-brand-mark {
-    font-size: 2rem;
+    display: none;
   }
 
   .notes-brand-name {
-    font-size: 1rem;
+    font-size: 1.35rem;
   }
 
   .notes-header-actions {

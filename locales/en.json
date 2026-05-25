@@ -31,16 +31,16 @@
   "home": {
     "intro": {
       "label": "About",
-      "line1": "Hello, I’m Lee. I’m interested in computer graphics, 3D generation (such as 3DGS and spatial representations), and related areas around AI × 3D.",
-      "line2": "I’m also passionate about avionics and flight control systems. I’m familiar with the design philosophies and operational logic behind modern avionics systems from companies such as Garmin, Boeing, and Airbus.",
-      "line3": "I play the piano. My favorite composer is Sergei Rachmaninoff, and the soundtrack of my life is the second movement of Piano Concerto No. 3 in D minor, Op. 30. This place is for documenting things I’m building and some scattered thoughts along the way.",
+      "line1": "Hello, I’m Lee. I’m interested in computer graphics and 3D generation.",
+      "line2": "I’m also passionate about avionics and flight control systems, and I’m familiar with modern avionics and flight control logic.",
+      "line3": "This place is for documenting things I’m building and some scattered thoughts along the way.",
       "readInPrefix": "Read in"
     },
-    "tabs": {
-      "all": "All",
-      "timeline": "Timeline"
-    },
     "sections": {
+      "timeline": {
+        "title": "Timeline",
+        "scrollHint": "scroll scroll..."
+      },
       "lab": {
         "title": "Lab",
         "placeholder": "Project experiments and builds will go here."

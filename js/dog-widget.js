@@ -6,6 +6,8 @@ const dogWidgetLines = [
   "等等再努力也可以。",
 ];
 
+const dogWidgetTypingDelay = 90;
+
 const dogWidgetNormalSvg = `
   <svg class="dog-widget__puppy dog-widget__puppy--normal" viewBox="390 320 570 370" aria-hidden="true" focusable="false">
     <g>
@@ -62,43 +64,47 @@ const createDogWidget = () => {
       ${dogWidgetActiveSvg}
     </span>
   `;
-  let expressionDogTimerId = null;
-  let restoreDogTimerId = null;
+  let typingDogTimerId = null;
+
+  const clearDogTimers = () => {
+    if (typingDogTimerId) {
+      window.clearTimeout(typingDogTimerId);
+      typingDogTimerId = null;
+    }
+  };
+
+  const restoreDogExpression = () => {
+    button.classList.remove("is-speaking");
+  };
+
+  const typeDogLine = (line, characterIndex = 0) => {
+    const characters = Array.from(line);
+
+    if (characterIndex >= characters.length) {
+      typingDogTimerId = null;
+      restoreDogExpression();
+      return;
+    }
+
+    bubble.textContent += characters[characterIndex];
+
+    typingDogTimerId = window.setTimeout(() => {
+      typeDogLine(line, characterIndex + 1);
+    }, dogWidgetTypingDelay);
+  };
 
   widget.append(bubble, button);
   document.body.appendChild(widget);
 
   button.addEventListener("click", () => {
     const randomIndex = Math.floor(Math.random() * dogWidgetLines.length);
+    const nextLine = dogWidgetLines[randomIndex];
 
-    bubble.textContent = dogWidgetLines[randomIndex];
+    clearDogTimers();
 
-    if (expressionDogTimerId) {
-      window.clearTimeout(expressionDogTimerId);
-    }
-    if (restoreDogTimerId) {
-      window.clearTimeout(restoreDogTimerId);
-    }
-
-    button.classList.remove("is-speaking", "is-changing", "is-changing-back");
-    button.classList.add("is-changing");
-
-    expressionDogTimerId = window.setTimeout(() => {
-      button.classList.add("is-speaking");
-      button.classList.remove("is-changing");
-      expressionDogTimerId = null;
-    }, 130);
-
-    restoreDogTimerId = window.setTimeout(() => {
-      button.classList.add("is-changing-back");
-
-      expressionDogTimerId = window.setTimeout(() => {
-        button.classList.remove("is-speaking", "is-changing-back");
-        expressionDogTimerId = null;
-      }, 130);
-
-      restoreDogTimerId = null;
-    }, 1600);
+    button.classList.add("is-speaking");
+    bubble.textContent = "";
+    typeDogLine(nextLine);
   });
 };
 

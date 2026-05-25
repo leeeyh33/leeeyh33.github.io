@@ -3,7 +3,7 @@
   right: 0;
   bottom: 0;
   z-index: 1002;
-  display: flex;
+  display: none;
   align-items: flex-end;
   gap: 18px;
   font-family: inherit;
@@ -11,7 +11,8 @@
 
 .dog-widget__bubble {
   position: relative;
-  width: min(210px, calc(100vw - 86px));
+  width: fit-content;
+  max-width: min(210px, calc(100vw - 86px));
   min-height: 36px;
   padding: 6px 13px;
   border: none;
@@ -22,6 +23,7 @@
   box-shadow: none;
   font-size: 0.78rem;
   line-height: 1.45;
+  white-space: normal;
   opacity: 1;
   pointer-events: none;
   transform: translateY(0);
@@ -82,62 +84,30 @@
   overflow: visible;
   transform-origin: 50% 72%;
   transition:
-    opacity 0.1s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.22s linear,
+    transform 0.22s linear;
+  backface-visibility: hidden;
   will-change: opacity, transform;
 }
 
 .dog-widget__puppy--normal {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .dog-widget__puppy--active {
   opacity: 0;
-  transform: translateY(4px) scale(1.04, 0.84);
-}
-
-.dog-widget__button.is-changing .dog-widget__puppy--normal {
-  opacity: 1;
-  transform: translateY(5px) scale(1.06, 0.78);
-  transition:
-    opacity 0.01s linear,
-    transform 0.12s ease-out;
-}
-
-.dog-widget__button.is-changing .dog-widget__puppy--active {
-  opacity: 0;
-  transform: translateY(5px) scale(1.06, 0.78);
-  transition:
-    transform 0.12s ease-out;
+  transform: translate3d(0, 3px, 0) scale(1.03, 0.9);
 }
 
 .dog-widget__button.is-speaking .dog-widget__puppy--normal {
   opacity: 0;
-  transform: translateY(4px) scale(1.04, 0.84);
+  transform: translate3d(0, 3px, 0) scale(1.03, 0.9);
 }
 
 .dog-widget__button.is-speaking .dog-widget__puppy--active {
   opacity: 1;
-  transform: translateY(0) scale(1);
-  transition:
-    opacity 0.08s ease,
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dog-widget__button.is-speaking.is-changing-back .dog-widget__puppy--normal {
-  opacity: 0;
-  transform: translateY(5px) scale(1.06, 0.78);
-  transition:
-    transform 0.12s ease-out;
-}
-
-.dog-widget__button.is-speaking.is-changing-back .dog-widget__puppy--active {
-  opacity: 1;
-  transform: translateY(5px) scale(1.06, 0.78);
-  transition:
-    opacity 0.01s linear,
-    transform 0.12s ease-out;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .dog-widget__puppy-body {
@@ -172,7 +142,7 @@
   }
 
   .dog-widget__bubble {
-    width: min(176px, calc(100vw - 78px));
+    max-width: min(176px, calc(100vw - 78px));
     min-height: 32px;
     padding: 5px 11px;
     margin-bottom: 12px;

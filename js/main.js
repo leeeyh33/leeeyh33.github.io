@@ -16,6 +16,7 @@ const introReadIn = document.querySelector(".intro-read-in");
 const introReadInLinksWrap = document.querySelector(".intro-read-in-links");
 const introReadInLinks = document.querySelectorAll(".intro-read-in-link[data-lang]");
 const homeNotesHighlight = document.querySelector("#home-notes-highlight");
+const contentUtils = window.siteContentUtils;
 let closeTimerId = null;
 let closeCleanupTimerId = null;
 let languageCloseTimerId = null;
@@ -146,40 +147,6 @@ const syncIntroReadIn = () => {
   });
 };
 
-const formatHomeHighlightDate = (dateString) => {
-  const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
-  if (typeof window.t === "function") {
-    return window.t("notesPage.publishedOn", { year, month, day });
-  }
-
-  return `${year}/${month}/${day}`;
-};
-
-const resolveAssetPath = (path) => {
-  if (!path) {
-    return "";
-  }
-
-  if (/^(?:https?:)?\/\//.test(path) || path.startsWith("data:")) {
-    return path;
-  }
-
-  return path.startsWith("/") ? `.${path}` : path;
-};
-
-const getLocalizedPostTitle = (post) => {
-  if (post.title && typeof post.title === "object") {
-    const locale = typeof window.getLocale === "function" ? window.getLocale() : "zh";
-    return post.title[locale] || post.title[post.originalLocale] || Object.values(post.title)[0] || "";
-  }
-
-  return post.title || "";
-};
-
 const renderHomeHighlights = () => {
   if (!homeNotesHighlight) {
     return;
@@ -204,8 +171,8 @@ const renderHomeHighlights = () => {
   }
 
   homeNotesHighlight.innerHTML = highlightedPosts.map((post) => {
-    const localizedTitle = getLocalizedPostTitle(post);
-    const coverPath = resolveAssetPath(post.cover);
+    const localizedTitle = contentUtils.getLocalizedTitle(post);
+    const coverPath = contentUtils.resolveAssetPath(post.cover);
 
     return `
       <article class="home-note-card">
@@ -220,7 +187,7 @@ const renderHomeHighlights = () => {
             </div>
           </div>
           <h3 class="home-note-card-title">${localizedTitle}</h3>
-          <p class="home-note-card-meta">${formatHomeHighlightDate(post.date)}</p>
+          <p class="home-note-card-meta">${contentUtils.formatLocalizedPublishedDate(post.date)}</p>
         </a>
       </article>
     `;

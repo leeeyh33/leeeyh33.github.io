@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="common.siteTitle">cat3lee</title>
-  <link rel="stylesheet" href="css/index.css?v=20260523j">
-  <link rel="stylesheet" href="css/home.css?v=20260523a">
-  <link rel="stylesheet" href="css/dog-widget.css?v=20260523g">
+  <link rel="stylesheet" href="css/index.css?v=20260524b">
+  <link rel="stylesheet" href="css/home.css?v=20260524n">
+  <link rel="stylesheet" href="css/dog-widget.css?v=20260524d">
 </head>
 <body>
   <header class="site-navbar">
@@ -58,17 +58,19 @@
 
     <section class="home-sections-band" aria-label="home sections">
       <div class="home-sections-inner">
-        <div class="home-tabs-shell" aria-label="home section switcher">
-          <div class="home-tabs">
-            <input type="radio" id="home-tab-1" name="home-tabs" checked>
-            <label class="home-tab" for="home-tab-1" data-i18n="home.tabs.all">全部</label>
-
-            <input type="radio" id="home-tab-2" name="home-tabs">
-            <label class="home-tab" for="home-tab-2" data-i18n="home.tabs.timeline">Timeline</label>
-
-            <span class="home-tabs-glider" aria-hidden="true"></span>
+        <!-- Timeline 區塊 -->
+        <section class="content-section timeline-section" id="timeline" aria-labelledby="timeline-title">
+          <h2 class="section-title" id="timeline-title" data-i18n="home.sections.timeline.title">Timeline</h2>
+          <div id="home-timeline-list" class="timeline-list"></div>
+          <div class="timeline-scroll-hint" aria-hidden="true">
+            <span class="timeline-scroll-arrow">
+              <svg class="timeline-scroll-arrow-icon" viewBox="0 0 24 24" fill="none" focusable="false">
+                <path d="M12 5v12m0 0 4.5-4.5M12 17l-4.5-4.5" />
+              </svg>
+            </span>
+            <span data-i18n="home.sections.timeline.scrollHint">scroll for more</span>
           </div>
-        </div>
+        </section>
 
         <!-- Lab 區塊 -->
         <section class="content-section" id="lab" aria-labelledby="lab-title">
@@ -128,7 +130,9 @@
 
   <!-- JavaScript 放在 body 最後 -->
   <script src="js/i18n.js?v=20260505a"></script>
-  <script src="js/main.js?v=20260523b"></script>
-  <script src="js/dog-widget.js?v=20260523j"></script>
+  <script src="js/content-utils.js?v=20260524a"></script>
+  <script src="js/main.js?v=20260524a"></script>
+  <script src="js/timeline.js?v=20260524c"></script>
+  <script src="js/dog-widget.js?v=20260524b"></script>
 </body>
 </html>

@@ -31,16 +31,16 @@
   "home": {
     "intro": {
       "label": "自我介紹",
-      "line1": "你好，我是 Lee。我對圖形學、3D 生成（像 3DGS、空間表示）這些方向有興趣。",
-      "line2": "另外，我對航空電子系統和飛行控制系統很感興趣。我熟悉現代主流航電與飛控邏輯，例如 Garmin、Boeing 和 Airbus 的設計與操作邏輯。",
-      "line3": "我會彈鋼琴。我最喜歡的作曲家是 Sergei Rachmaninoff，而我的人生 soundtrack 是他的 Piano Concerto No. 3 in D minor, Op. 30 第二樂章。這裡用來記錄我在做的東西、一些零散的想法。",
+      "line1": "你好，我是 Lee。我對圖形學、3D 生成這些方向有興趣。",
+      "line2": "另外，我對航空電子系統和飛行控制系統很感興趣。我熟悉現代主流航電與飛控邏輯。",
+      "line3": "這裡用來記錄我在做的東西、一些零散的想法。",
       "readInPrefix": "也可閱讀"
     },
-    "tabs": {
-      "all": "All",
-      "timeline": "Timeline"
-    },
     "sections": {
+      "timeline": {
+        "title": "Timeline",
+        "scrollHint": "往下翻翻～"
+      },
       "lab": {
         "title": "Lab",
         "placeholder": "專案實驗和作品會放在這裡。"

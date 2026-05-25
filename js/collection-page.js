@@ -2,60 +2,37 @@ window.createCollectionPage = ({
   dataUrl,
   headingKey,
   stateKey,
+  collectionKey,
   gridSelector = "#notes-grid",
   tabsSelector = ".notes-tab",
 }) => {
   const grid = document.querySelector(gridSelector);
   const tabs = document.querySelectorAll(tabsSelector);
   const i18nReady = window.i18nReady || Promise.resolve();
+  const contentUtils = window.siteContentUtils;
   let sortedPosts = [];
   let currentCategory = "all";
 
-  const getLocale = () => (typeof window.getLocale === "function" ? window.getLocale() : "zh");
-
-  const formatPostDate = (dateString) => {
-    const date = new Date(dateString);
-    const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-
-    return window.t("notesPage.publishedOn", { year, month, day });
-  };
-
-  const resolveCoverPath = (cover) => {
-    if (cover === "./cat.png") {
-      return "./assets/images/cat.png";
-    }
-
-    if (/^(?:https?:)?\/\//.test(cover) || cover.startsWith("data:")) {
-      return cover;
-    }
-
-    return cover.startsWith("/") ? `.${cover}` : cover;
-  };
-
-  const getLocalizedTitle = (post) => {
-    if (post.title && typeof post.title === "object") {
-      const locale = getLocale();
-      return post.title[locale] || post.title[post.originalLocale] || Object.values(post.title)[0] || "";
-    }
-
-    return post.title || "";
-  };
-
+  // Lab and Notes share this renderer; page-specific setup stays in lab.js/notes.js.
   const createCard = (post) => {
-    const localizedTitle = getLocalizedTitle(post);
+    const localizedTitle = contentUtils.getLocalizedTitle(post);
+    const postParams = new URLSearchParams({ slug: post.slug });
+
+    // Keep the collection in the URL so post.html can read the right metadata file first.
+    if (collectionKey) {
+      postParams.set("collection", collectionKey);
+    }
 
     return `
       <article class="note-card">
-        <a class="note-card-link" href="./post.html?slug=${post.slug}">
+        <a class="note-card-link" href="./post.html?${postParams.toString()}">
           <div class="note-card-preview">
             <div class="note-paper">
-              <img src="${resolveCoverPath(post.cover)}" alt="${window.t("notesPage.coverAlt", { title: localizedTitle })}" class="note-paper-image">
+              <img src="${contentUtils.resolveAssetPath(post.cover)}" alt="${window.t("notesPage.coverAlt", { title: localizedTitle })}" class="note-paper-image">
             </div>
           </div>
           <h2 class="note-card-title">${localizedTitle}</h2>
-          <p class="note-card-meta">${formatPostDate(post.date)}</p>
+          <p class="note-card-meta">${contentUtils.formatLocalizedPublishedDate(post.date)}</p>
         </a>
       </article>
     `;

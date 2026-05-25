@@ -1,12 +1,10 @@
 const postContent = document.querySelector("#post-content");
-const i18nReady = window.i18nReady || Promise.resolve();
-let isPostLoading = false;
+
 const getLocale = () => (typeof window.getLocale === "function" ? window.getLocale() : "zh");
+
 const getContentLocaleFromParams = () => {
   const params = new URLSearchParams(window.location.search);
-  const contentLocale = params.get("contentLocale");
-
-  return contentLocale || "";
+  return params.get("contentLocale") || "";
 };
 
 const updateContentLocaleParam = (contentLocale) => {
@@ -23,19 +21,7 @@ const updateContentLocaleParam = (contentLocale) => {
 
 const formatPostDate = (dateString) => {
   const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
-
-  return `${year}/${month}/${day}`;
-};
-
-const renderPostMessage = (message) => {
-  if (!postContent) {
-    return;
-  }
-
-  postContent.innerHTML = `<p>${message}</p>`;
+  return `${date.getFullYear()}/${date.getMonth() + 1}/${date.getDate()}`;
 };
 
 const getLocalizedTitle = (postMeta) => {
@@ -47,6 +33,14 @@ const getLocalizedTitle = (postMeta) => {
   return postMeta.title || "";
 };
 
+const renderPostMessage = (message) => {
+  if (!postContent) {
+    return;
+  }
+
+  postContent.innerHTML = `<p>${message}</p>`;
+};
+
 const preserveMarkdownBlankLines = (markdown) => {
   return markdown.replace(/\n{3,}/g, (match) => {
     const extraBreaks = match.length - 2;
@@ -54,6 +48,19 @@ const preserveMarkdownBlankLines = (markdown) => {
 
     return `\n\n${spacers}\n\n`;
   });
+};
+
+const renderMarkdown = (markdown) => {
+  const preservedMarkdown = preserveMarkdownBlankLines(markdown);
+
+  if (window.marked && typeof window.marked.parse === "function") {
+    return window.marked.parse(preservedMarkdown);
+  }
+
+  return preservedMarkdown
+    .split(/\n{2,}/)
+    .map((block) => `<p>${block.trim()}</p>`)
+    .join("");
 };
 
 const fetchMarkdownForLocale = async (slug, locale, originalLocale) => {
@@ -95,19 +102,12 @@ const fetchMarkdownForLocale = async (slug, locale, originalLocale) => {
 };
 
 const loadPost = async () => {
-  if (isPostLoading) {
-    return;
-  }
-
-  isPostLoading = true;
-  await i18nReady;
-
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("slug");
 
   try {
     if (!slug) {
-      renderPostMessage(window.t("postPage.missingSlug"));
+      renderPostMessage("Missing post slug.");
       return;
     }
 
@@ -125,7 +125,7 @@ const loadPost = async () => {
     }
 
     const localizedTitle = getLocalizedTitle(postMeta);
-    const originalLocale = postMeta.originalLocale || "ja";
+    const originalLocale = postMeta.originalLocale || "zh";
     const requestedContentLocale = getContentLocaleFromParams();
     const contentLocale = requestedContentLocale || getLocale();
     const { markdown, isTranslated } = await fetchMarkdownForLocale(
@@ -133,7 +133,7 @@ const loadPost = async () => {
       contentLocale,
       originalLocale,
     );
-    const html = window.marked.parse(preserveMarkdownBlankLines(markdown));
+    const html = renderMarkdown(markdown);
 
     if (postContent) {
       postContent.innerHTML = `
@@ -147,12 +147,12 @@ const loadPost = async () => {
           </div>
           ${isTranslated ? `
             <p class="post-meta-note">
-              <span>${window.t("postPage.translatedNotice")}</span>
+              <span>This post is shown in translation.</span>
               <a
                 href="./post.html?slug=${slug}"
                 class="post-meta-link"
                 data-original-locale="${originalLocale}"
-              >${window.t("postPage.viewOriginal")}</a>
+              >View original</a>
             </p>
           ` : ""}
         </header>
@@ -166,13 +166,9 @@ const loadPost = async () => {
       bodyFirstHeading.remove();
     }
 
-    document.title = window.t("postPage.titleWithPost", {
-      title: localizedTitle || window.t("postPage.title"),
-    });
+    document.title = `${localizedTitle || "Post"} | cat3lee`;
   } catch (error) {
-    renderPostMessage(window.t("postPage.loadError"));
-  } finally {
-    isPostLoading = false;
+    renderPostMessage("Unable to load this post.");
   }
 };
 
