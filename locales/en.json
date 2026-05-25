@@ -11,10 +11,20 @@
     "notes": "Notes",
     "contact": "Contact me"
   },
+  "navSub": {
+    "home": "",
+    "lab": "",
+    "notes": "",
+    "contact": ""
+  },
   "menu": {
     "label": "Menu",
     "siteMenu": "Site menu",
-    "mainNavigation": "Main navigation"
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "LANGUAGE",
+    "share": "SHARE"
   },
   "footer": {
     "navigation": "Footer navigation"
@@ -39,15 +49,20 @@
     "sections": {
       "timeline": {
         "title": "Timeline",
+        "subtitle": "",
         "scrollHint": "scroll scroll..."
       },
       "lab": {
         "title": "Lab",
-        "placeholder": "Project experiments and builds will go here."
+        "placeholder": "Project experiments and builds will go here.",
+        "slideHint": "slide slide...",
+        "seeMore": "see more"
       },
       "notes": {
         "title": "Notes",
-        "placeholder": "Writing, thoughts, and small updates will go here."
+        "placeholder": "Writing, thoughts, and small updates will go here.",
+        "slideHint": "slide slide...",
+        "seeMore": "see more"
       }
     }
   },

@@ -8,20 +8,68 @@ const pillMenuLinks = document.querySelectorAll(".pill-menu-item");
 const languageMenu = document.querySelector(".language-menu");
 const languageMenuHeader = document.querySelector(".language-menu-header");
 const languageMenuOptions = document.querySelectorAll(".language-menu-option[data-lang]");
-const navbarLinks = document.querySelectorAll(".site-navbar-link, .site-navbar-brand");
+const siteMenuToggle = document.querySelector(".site-menu-toggle");
+const siteDrawer = document.querySelector("#site-drawer");
+const siteDrawerOverlay = document.querySelector(".site-drawer-overlay");
+const siteDrawerClose = document.querySelector(".site-drawer-close");
+const siteDrawerLinks = document.querySelectorAll(".site-drawer-link");
+const navbarLinks = document.querySelectorAll(".site-navbar-link, .site-navbar-brand, .site-drawer-link");
 const navigationLinks = [...pillMenuLinks, ...navbarLinks];
 const footerHomeLinks = document.querySelectorAll('.footer-link-icon-only[href="#home"]');
 const pageBackButton = document.querySelector(".page-back-button");
 const introReadIn = document.querySelector(".intro-read-in");
 const introReadInLinksWrap = document.querySelector(".intro-read-in-links");
 const introReadInLinks = document.querySelectorAll(".intro-read-in-link[data-lang]");
+const homeLabHighlight = document.querySelector("#home-lab-highlight");
 const homeNotesHighlight = document.querySelector("#home-notes-highlight");
 const contentUtils = window.siteContentUtils;
+const homeLabProjects = [];
+const homeNoteCategoryLabels = {
+  diary: "Diary",
+  life: "Diary",
+  flight: "Thoughts",
+  reading: "Diary",
+  thoughts: "Thoughts",
+  others: "Diary",
+};
 let closeTimerId = null;
 let closeCleanupTimerId = null;
 let languageCloseTimerId = null;
 let languageCloseCleanupTimerId = null;
 let homeNotesPosts = [];
+
+const openSiteDrawer = () => {
+  if (!siteDrawer || !siteMenuToggle || !siteDrawerOverlay) {
+    return;
+  }
+
+  siteDrawer.classList.add("open");
+  siteDrawer.removeAttribute("hidden");
+  siteDrawer.setAttribute("aria-hidden", "false");
+  siteDrawerOverlay.classList.add("open");
+  siteDrawerOverlay.removeAttribute("hidden");
+  siteMenuToggle.setAttribute("aria-expanded", "true");
+  document.body.classList.add("site-drawer-open");
+};
+
+const closeSiteDrawer = () => {
+  if (!siteDrawer || !siteMenuToggle || !siteDrawerOverlay) {
+    return;
+  }
+
+  siteDrawer.classList.remove("open");
+  siteDrawer.setAttribute("aria-hidden", "true");
+  siteDrawerOverlay.classList.remove("open");
+  siteMenuToggle.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("site-drawer-open");
+
+  window.setTimeout(() => {
+    if (!siteDrawer.classList.contains("open")) {
+      siteDrawer.setAttribute("hidden", "");
+      siteDrawerOverlay.setAttribute("hidden", "");
+    }
+  }, 240);
+};
 
 const readCssTimeMs = (element, variableName) => {
   const rawValue = getComputedStyle(element).getPropertyValue(variableName).trim();
@@ -147,13 +195,65 @@ const syncIntroReadIn = () => {
   });
 };
 
+const getLocalizedObjectText = (value) => {
+  if (value && typeof value === "object") {
+    const locale = typeof window.getLocale === "function" ? window.getLocale() : "zh";
+    return value[locale] || value.zh || value.en || Object.values(value)[0] || "";
+  }
+
+  return value || "";
+};
+
+const renderHomeLabHighlights = () => {
+  if (!homeLabHighlight) {
+    return;
+  }
+
+  if (homeLabProjects.length === 0) {
+    homeLabHighlight.innerHTML = `<div class="section-placeholder">${typeof window.t === "function" ? window.t("home.sections.lab.placeholder") : ""}</div>`;
+    return;
+  }
+
+  const projects = [...homeLabProjects].sort((a, b) => {
+    const orderA = typeof a.highlightOrder === "number" ? a.highlightOrder : Number.MAX_SAFE_INTEGER;
+    const orderB = typeof b.highlightOrder === "number" ? b.highlightOrder : Number.MAX_SAFE_INTEGER;
+
+    if (orderA !== orderB) {
+      return orderA - orderB;
+    }
+
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+
+  homeLabHighlight.innerHTML = projects.map((project) => {
+    const title = getLocalizedObjectText(project.title);
+    const description = getLocalizedObjectText(project.description);
+    const coverPath = contentUtils.resolveAssetPath(project.cover);
+
+    return `
+      <article class="home-lab-card">
+        <a class="home-lab-card-link" href="lab.html">
+          <div class="home-lab-cover">
+            <img src="${coverPath}" alt="${title}" class="home-lab-image">
+          </div>
+          <h3 class="home-lab-title">${title}</h3>
+          <p class="home-lab-description">${description}</p>
+          <div class="home-lab-meta">
+            <time datetime="${project.date}">${contentUtils.formatDisplayDate(project.date)}</time>
+            <strong class="home-lab-status home-lab-status-${project.status}">${project.status}</strong>
+          </div>
+        </a>
+      </article>
+    `;
+  }).join("");
+};
+
 const renderHomeHighlights = () => {
   if (!homeNotesHighlight) {
     return;
   }
 
-  const highlightedPosts = homeNotesPosts
-    .filter((post) => post.highlight)
+  const posts = [...homeNotesPosts]
     .sort((a, b) => {
       const orderA = typeof a.highlightOrder === "number" ? a.highlightOrder : Number.MAX_SAFE_INTEGER;
       const orderB = typeof b.highlightOrder === "number" ? b.highlightOrder : Number.MAX_SAFE_INTEGER;
@@ -165,33 +265,42 @@ const renderHomeHighlights = () => {
       return new Date(b.date).getTime() - new Date(a.date).getTime();
     });
 
-  if (!highlightedPosts.length) {
+  if (!posts.length) {
     homeNotesHighlight.innerHTML = `<div class="section-placeholder">${typeof window.t === "function" ? window.t("home.sections.notes.placeholder") : ""}</div>`;
     return;
   }
 
-  homeNotesHighlight.innerHTML = highlightedPosts.map((post) => {
+  const cards = posts.map((post, index) => {
     const localizedTitle = contentUtils.getLocalizedTitle(post);
     const coverPath = contentUtils.resolveAssetPath(post.cover);
+    const categoryLabel = homeNoteCategoryLabels[post.category] || homeNoteCategoryLabels.diary;
+    const categoryKey = categoryLabel.toLowerCase();
+    const href = post.isPlaceholder ? "notes.html" : `./post.html?slug=${post.slug}`;
+    const rotation = [-1.4, 0.5, -0.8, 1.1, -0.5, 0.8][index % 6];
 
     return `
-      <article class="home-note-card">
-        <a class="home-note-card-link" href="./post.html?slug=${post.slug}">
-          <div class="home-note-card-preview">
-            <div class="home-note-paper">
-              <img
-                src="${coverPath}"
-                alt="${typeof window.t === "function" ? window.t("notesPage.coverAlt", { title: localizedTitle }) : localizedTitle}"
-                class="home-note-card-image"
-              >
-            </div>
+      <article class="home-polaroid-card" style="--home-polaroid-rotate: ${rotation}deg;">
+        <a class="home-polaroid-link" href="${href}">
+          <div class="home-polaroid-photo">
+            <img
+              src="${coverPath}"
+              alt="${typeof window.t === "function" ? window.t("notesPage.coverAlt", { title: localizedTitle }) : localizedTitle}"
+              class="home-polaroid-image"
+            >
           </div>
-          <h3 class="home-note-card-title">${localizedTitle}</h3>
-          <p class="home-note-card-meta">${contentUtils.formatLocalizedPublishedDate(post.date)}</p>
+          <span class="home-polaroid-category home-polaroid-category-${categoryKey}">${categoryLabel}</span>
+          <h3 class="home-polaroid-title">${localizedTitle}</h3>
+          <p class="home-polaroid-date">${contentUtils.formatDisplayDate(post.date)}</p>
         </a>
       </article>
     `;
   }).join("");
+
+  homeNotesHighlight.innerHTML = `
+    <div class="home-polaroid-rail" tabindex="0">
+      ${cards}
+    </div>
+  `;
 };
 
 const loadHomeHighlights = async () => {
@@ -209,7 +318,8 @@ const loadHomeHighlights = async () => {
     homeNotesPosts = await response.json();
     renderHomeHighlights();
   } catch (error) {
-    homeNotesHighlight.innerHTML = `<div class="section-placeholder">${typeof window.t === "function" ? window.t("home.sections.notes.placeholder") : ""}</div>`;
+    homeNotesPosts = [];
+    renderHomeHighlights();
   }
 };
 
@@ -218,6 +328,31 @@ const loadHomeHighlights = async () => {
 // =========================
 // 2. 點擊 header 時切換 open 狀態
 // =========================
+
+if (siteMenuToggle) {
+  siteMenuToggle.addEventListener("click", () => {
+    if (siteDrawer?.classList.contains("open")) {
+      closeSiteDrawer();
+      return;
+    }
+
+    openSiteDrawer();
+  });
+}
+
+if (siteDrawerClose) {
+  siteDrawerClose.addEventListener("click", closeSiteDrawer);
+}
+
+if (siteDrawerOverlay) {
+  siteDrawerOverlay.addEventListener("click", closeSiteDrawer);
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeSiteDrawer();
+  }
+});
 
 if (pillMenu && pillMenuHeader) {
   pillMenuHeader.addEventListener("click", () => {
@@ -308,6 +443,7 @@ if (languageMenuOptions.length > 0) {
 
       await window.setLocale(nextLocale);
       closeLanguageMenuWithAnimation();
+      closeSiteDrawer();
     });
   });
 }
@@ -319,6 +455,7 @@ if (navigationLinks.length > 0) {
 
       if (!targetId || !targetId.startsWith("#")) {
         closePillMenuImmediately();
+        closeSiteDrawer();
         return;
       }
 
@@ -329,6 +466,8 @@ if (navigationLinks.length > 0) {
           top: 0,
           behavior: "smooth",
         });
+
+        closeSiteDrawer();
 
         if (pillMenu?.classList.contains("open")) {
           pillMenu.classList.add("closing");
@@ -374,6 +513,8 @@ if (navigationLinks.length > 0) {
         block: "start",
       });
 
+      closeSiteDrawer();
+
       if (pillMenu?.classList.contains("open")) {
         pillMenu.classList.add("closing");
         pillMenu.setAttribute("aria-expanded", "false");
@@ -408,6 +549,7 @@ if (navigationLinks.length > 0) {
 window.addEventListener("pageshow", () => {
   closePillMenuImmediately();
   closeLanguageMenuImmediately();
+  closeSiteDrawer();
 });
 
 if (introReadIn) {
@@ -448,10 +590,20 @@ if (homeNotesHighlight) {
   }
 
   window.addEventListener("i18n:change", () => {
-    if (homeNotesPosts.length) {
-      renderHomeHighlights();
-    }
+    renderHomeHighlights();
   });
+}
+
+if (homeLabHighlight) {
+  if (window.i18nReady && typeof window.i18nReady.then === "function") {
+    window.i18nReady.then(() => {
+      renderHomeLabHighlights();
+    });
+  } else {
+    renderHomeLabHighlights();
+  }
+
+  window.addEventListener("i18n:change", renderHomeLabHighlights);
 }
 
 if (footerHomeLinks.length > 0) {

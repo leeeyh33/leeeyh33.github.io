@@ -11,10 +11,20 @@
     "notes": "Notes",
     "contact": "Contact me"
   },
+  "navSub": {
+    "home": "首頁",
+    "lab": "實驗室",
+    "notes": "筆記",
+    "contact": "聯絡我"
+  },
   "menu": {
     "label": "Menu",
     "siteMenu": "站點選單",
-    "mainNavigation": "主導航"
+    "mainNavigation": "主導航",
+    "openMenu": "打開選單",
+    "closeMenu": "關閉選單",
+    "language": "LANGUAGE",
+    "share": "SHARE"
   },
   "footer": {
     "navigation": "頁尾導航"
@@ -39,15 +49,20 @@
     "sections": {
       "timeline": {
         "title": "Timeline",
-        "scrollHint": "往下翻翻～"
+        "subtitle": "時間線",
+        "scrollHint": "往下翻翻看～"
       },
       "lab": {
         "title": "Lab",
-        "placeholder": "專案實驗和作品會放在這裡。"
+        "placeholder": "專案實驗和作品會放在這裡。",
+        "slideHint": "右邊還有喔～",
+        "seeMore": "還有更多"
       },
       "notes": {
         "title": "Notes",
-        "placeholder": "文字、想法和小更新會放在這裡。"
+        "placeholder": "文字、想法和小更新會放在這裡。",
+        "slideHint": "右邊還有喔～",
+        "seeMore": "還有更多"
       }
     }
   },

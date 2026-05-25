@@ -18,12 +18,27 @@
 }
 
 .post-content .post-title {
-  margin: 0 0 76px;
+  margin: 0 0 28px;
   color: rgba(34, 34, 34, 0.94);
   font-size: 2.1rem;
   font-weight: 600;
   line-height: 1.22;
   letter-spacing: -0.02em;
+}
+
+.post-category-tag {
+  display: inline-flex;
+  margin: 0 0 20px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.post-category-tag-diary {
+  color: #d66c66;
+  background: rgba(255, 138, 133, 0.16);
 }
 
 .post-meta {

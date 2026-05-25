@@ -136,9 +136,17 @@ const loadPost = async () => {
     const html = renderMarkdown(markdown);
 
     if (postContent) {
+      const categoryLabel = postMeta.category && typeof window.t === "function"
+        ? window.t(`notesPage.tabs.${postMeta.category}`) || postMeta.category
+        : postMeta.category || "";
+      const categoryTag = postMeta.category
+        ? `<span class="post-category-tag post-category-tag-${postMeta.category}">${categoryLabel}</span>`
+        : "";
+
       postContent.innerHTML = `
         <header class="post-header">
           <h1 class="post-title">${localizedTitle}</h1>
+          ${categoryTag}
           <div class="post-meta">
             <span class="post-meta-avatar" aria-hidden="true">${postMeta.avatar || "🐱"}</span>
             <span class="post-meta-author">${postMeta.author || "cat3lee"}</span>

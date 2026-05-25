@@ -11,10 +11,20 @@
     "notes": "Notes",
     "contact": "Contact me"
   },
+  "navSub": {
+    "home": "ホーム",
+    "lab": "実験室",
+    "notes": "メモ",
+    "contact": "連絡先"
+  },
   "menu": {
     "label": "Menu",
     "siteMenu": "サイトメニュー",
-    "mainNavigation": "メインナビゲーション"
+    "mainNavigation": "メインナビゲーション",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる",
+    "language": "LANGUAGE",
+    "share": "SHARE"
   },
   "footer": {
     "navigation": "フッターナビゲーション"
@@ -39,15 +49,20 @@
     "sections": {
       "timeline": {
         "title": "Timeline",
-        "scrollHint": "下にもあるよ～"
+        "subtitle": "タイムライン",
+        "scrollHint": "したにもあるよ〜"
       },
       "lab": {
         "title": "Lab",
-        "placeholder": "プロジェクトの実験や制作物はここに置きます。"
+        "placeholder": "プロジェクトの実験や制作物はここに置きます。",
+        "slideHint": "みぎにもあるよ〜",
+        "seeMore": "もっとみる"
       },
       "notes": {
         "title": "Notes",
-        "placeholder": "文章、考えごと、小さな更新はここに置きます。"
+        "placeholder": "文章、考えごと、小さな更新はここに置きます。",
+        "slideHint": "みぎにもあるよ〜",
+        "seeMore": "もっとみる"
       }
     }
   },
