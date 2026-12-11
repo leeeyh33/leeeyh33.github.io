@@ -6,51 +6,52 @@ Personal static site for `cat3lee`, hosted as a GitHub Pages style project.
 
 ```text
 .
-├── index.html              # Home page
-├── lab.html                # Lab collection page
-├── notes.html              # Notes collection page
-├── post.html               # Shared article/detail page
+├── index.html / lab.html / notes.html / post.html   # Only each page's own <main>
 ├── assets/
-│   ├── fonts/              # Local web fonts
+│   ├── fonts/              # Subset WOFF2 fonts (generated) + licenses/
 │   └── images/             # Site images and post covers
 ├── css/
-│   ├── index.css           # Global layout, nav, collection cards
-│   ├── home.css            # Home-only layout
-│   ├── notes.css           # Lab/Notes collection overrides
-│   ├── post.css            # Article page styles
-│   └── dog-widget.css      # Hidden puppy widget styles
-├── data/
-│   ├── lab.json            # Lab collection metadata
-│   └── notes.json          # Notes collection metadata
-├── js/
-│   ├── i18n.js             # Locale loading and translation helpers
-│   ├── content-utils.js    # Shared content helpers
-│   ├── main.js             # Shared UI behavior and home highlights
-│   ├── timeline.js         # Home Timeline sticky-note renderer
-│   ├── collection-page.js  # Shared Lab/Notes grid renderer
-│   ├── lab.js              # Lab collection config
-│   ├── notes.js            # Notes collection config
-│   ├── post.js             # Shared post loader
-│   └── dog-widget.js       # Hidden puppy widget behavior
+│   ├── main.css            # Shared bundle: imports tokens, base, layout
+│   ├── fonts*.css          # Generated @font-face (fonts.css always; fonts-zh/ja/ko per locale)
+│   ├── tokens.css          # Design tokens (:root variables, font stacks)
+│   ├── base.css            # Reset, element defaults, .sr-only, back button
+│   ├── layout.css          # Navbar, side drawer, footer
+│   ├── home.css            # Home page only
+│   ├── collection.css      # Lab/Notes card grid
+│   └── post.css            # Article page
+├── js/                     # ES modules (need an http server, not file://)
+│   ├── pages/              # One entry point per page: home, lab, notes, post
+│   ├── core/
+│   │   ├── boot.js         # What every page needs (layout, i18n, nav)
+│   │   ├── i18n.js         # Locale loading and t()
+│   │   ├── content.js      # The only place that fetches JSON / Markdown
+│   │   └── format.js       # Localized titles, dates, asset paths
+│   ├── components/         # layout, navigation, language, read-in, timeline,
+│   │                       # home-highlights, collection-page
+│   └── vendor/marked.esm.js  # Markdown parser (marked, vendored)
+├── data/                   # lab.json, notes.json, timeline.json
 ├── locales/                # zh/en/ja UI text
 └── posts/                  # Markdown content by slug and locale
 ```
+
+Run it locally with any static server, for example `python3 -m http.server 8000`
+(ES modules do not load from `file://`).
 
 ## Content Flow
 
 Lab and Notes are separate collections:
 
-- `index.html` Timeline -> `js/timeline.js` -> `data/timeline.json`
-- `lab.html` -> `js/lab.js` -> `data/lab.json`
-- `notes.html` -> `js/notes.js` -> `data/notes.json`
+- `index.html` Timeline -> `js/components/timeline.js` -> `data/timeline.json`
+- `lab.html` -> `js/pages/lab.js` -> `data/lab.json`
+- `notes.html` -> `js/pages/notes.js` -> `data/notes.json`
 
-Both collection pages use `js/collection-page.js` for the card grid. Cards link to `post.html` with both a `slug` and a `collection` query parameter, for example:
+Both collection pages use `js/components/collection-page.js` for the card grid. Cards link to `post.html` with both a `slug` and a `collection` query parameter, for example:
 
 ```text
-post.html?slug=daikanyama-walk&collection=notes
+post.html?slug=example-slug&collection=notes
 ```
 
-`post.html` uses `js/post.js` to load metadata from the requested collection first. If it cannot find the slug there, it falls back to the other collection so old links still work.
+`post.html` uses `js/pages/post.js` (via `core/content.js`) to load metadata from the requested collection first. If it cannot find the slug there, it falls back to the other collection so old links still work.
 
 Timeline is a separate home-page feed. Timeline items can be plain text or link to a note, lab item, or external URL by adding `href`.
 
@@ -62,7 +63,7 @@ Timeline is a separate home-page feed. Timeline items can be plain text or link 
     "en": "Timeline text",
     "ja": "Timeline テキスト"
   },
-  "href": "./post.html?slug=daikanyama-walk&collection=notes",
+  "href": "./post.html?slug=example-slug&collection=notes",
   "label": {
     "zh": "打開文章",
     "en": "Open post",
@@ -108,8 +109,21 @@ Timeline is a separate home-page feed. Timeline items can be plain text or link 
 
 ## Maintenance Notes
 
-- Keep shared content logic in `js/content-utils.js`.
-- Keep Timeline sticky-note content in `data/timeline.json`.
-- Keep collection rendering logic in `js/collection-page.js`.
-- Use `data/notes.json` for writing/thoughts and `data/lab.json` for project/lab entries.
-- Bump query versions in HTML after changing CSS or JS, so browsers do not reuse stale cached files.
+- Navbar, drawer and footer live only in `js/components/layout.js`; pages do not repeat them.
+- All fetching of JSON/Markdown goes through `js/core/content.js`.
+- Shared display logic (titles, dates, asset paths) goes in `js/core/format.js`.
+- Add a page: create its HTML (with `<main>`), a `js/pages/<name>.js` that calls `bootPage()`, and link `css/main.css` plus its own CSS.
+- There are no `?v=` cache-busting query strings any more. Locale files are fetched with revalidation; after a deploy, JS/CSS may take a few minutes to refresh because of GitHub Pages caching.
+
+## Fonts
+
+- English: Lora. Traditional Chinese: GenRyuMin2 TC. Japanese: GenRyuMin2 PJP. Korean: MaruBuri. Chiron GoRound TC is used only for cute elements and micro-copy (selector list at the bottom of `css/base.css`, font variable `--font-cute` in `css/tokens.css`).
+- Only the active language's CJK stylesheet loads (`js/core/fonts.js`, mirrored by the inline script in each HTML `<head>`). Files are split by `unicode-range`: a page downloads the small "core" file and only fetches larger chunks when it uses characters from them.
+- Fonts are generated, not hand-edited. After adding content with new characters, or changing fonts, run:
+
+```bash
+pip install fonttools brotli
+python3 scripts/build-fonts.py --src "/path/to/字體"
+```
+
+Source fonts stay outside the repo. License texts are in `assets/fonts/licenses/`.

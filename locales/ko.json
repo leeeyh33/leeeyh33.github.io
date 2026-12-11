@@ -1,0 +1,101 @@
+{
+  "common": {
+    "siteTitle": "cat3lee",
+    "back": "뒤로",
+    "loading": "불러오는 중...",
+    "contactMe": "문의하기"
+  },
+  "nav": {
+    "home": "Home",
+    "lab": "Lab",
+    "notes": "Notes",
+    "contact": "Contact me"
+  },
+  "navSub": {
+    "home": "홈",
+    "lab": "실험실",
+    "notes": "노트",
+    "contact": "연락처"
+  },
+  "menu": {
+    "label": "Menu",
+    "siteMenu": "사이트 메뉴",
+    "mainNavigation": "메인 내비게이션",
+    "openMenu": "메뉴 열기",
+    "closeMenu": "메뉴 닫기",
+    "language": "LANGUAGE",
+    "share": "SHARE",
+    "elsewhere": "ELSEWHERE"
+  },
+  "footer": {
+    "navigation": "푸터 내비게이션"
+  },
+  "language": {
+    "switcher": "언어 전환",
+    "openOptions": "언어 옵션 열기",
+    "options": {
+      "en": "EN",
+      "zh": "中文",
+      "jp": "日本語",
+      "ko": "한국어"
+    }
+  },
+  "home": {
+    "intro": {
+      "label": "자기소개",
+      "heading": "안녕하세요, Ivan Lee입니다.",
+      "line1": "선전 출신으로, 현재 캐나다에서 컴퓨터 과학을 공부하고 있으며,\n항공전자와 비행 제어 시스템에 관심이 있습니다.",
+      "line2": "평소에는 피아노를 치고 클래식 음악을 듣고,\n테니스, 요트, 비행 시뮬레이션을 즐깁니다.\n하늘도 바다도 좋아합니다.",
+      "line3": "강아지를 정말 좋아하고, 특히 말티즈를 좋아합니다.\n아, 참고로 말티즈는 봉제 인형이 아닙니다.",
+      "readInPrefix": "다른 언어로 읽기",
+      "line4": "그리고 얼음을 씹어 먹는 것을 아주 좋아해서,\n개인용 제빙기도 가지고 있습니다.",
+      "line5": "여기에는 제가 하고 있는 일과\n떠오르는 생각들을 기록합니다.",
+      "iceMakerLabel": "Frigidaire 제빙기, Costco 상품 페이지로 이동"
+    },
+    "sections": {
+      "timeline": {
+        "title": "Timeline",
+        "subtitle": "타임라인",
+        "scrollHint": "아래에도 있어요~"
+      },
+      "lab": {
+        "title": "Lab",
+        "placeholder": "프로젝트 실험과 작업물을 여기에 둘 예정입니다.",
+        "slideHint": "오른쪽에도 있어요~",
+        "seeMore": "더 보기"
+      },
+      "notes": {
+        "title": "Notes",
+        "placeholder": "글, 생각, 작은 업데이트를 여기에 둘 예정입니다.",
+        "slideHint": "오른쪽에도 있어요~",
+        "seeMore": "더 보기"
+      }
+    }
+  },
+  "labPage": {
+    "title": "cat3lee Lab",
+    "eyebrow": "cat3lee",
+    "heading": "Lab",
+    "subtitle": "실험, 프로토타입, 제작 중인 것들을 두는 공간입니다."
+  },
+  "notesPage": {
+    "title": "cat3lee Notes",
+    "categories": "Notes 카테고리",
+    "heading": "Notes",
+    "tabs": {
+      "all": "전체",
+      "diary": "일기"
+    },
+    "publishedOn": "{year}/{month}/{day} 게시",
+    "coverAlt": "{title} 커버"
+  },
+  "postPage": {
+    "title": "cat3lee Post",
+    "titleWithPost": "cat3lee {title}",
+    "contentLabel": "게시글 내용",
+    "missingSlug": "게시글 slug가 없습니다.",
+    "loadError": "이 게시글을 불러오지 못했습니다.",
+    "translatedNotice": "이 페이지는 번역본입니다",
+    "viewOriginal": "원문 보기"
+  }
+}

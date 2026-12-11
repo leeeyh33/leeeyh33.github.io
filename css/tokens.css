@@ -1,0 +1,84 @@
+/* Design tokens: colours, glass surfaces and layout sizes shared by every page. */
+
+:root {
+  --color-bg: #FDFDFC;
+  --color-bg-soft: #F4F2EF;
+  --color-text: #414141;
+  --color-text-soft: #818181;
+  --color-date: #A88791;
+
+  --navbar-side-inset: clamp(36px, 4vw, 64px);
+  --site-drawer-inline-padding: 44px;
+  --site-drawer-close-size: 54px;
+  --site-menu-toggle-size: var(--site-drawer-close-size);
+  --site-menu-toggle-right: calc(
+    var(--site-drawer-inline-padding) +
+    (var(--site-drawer-close-size) / 2) -
+    (var(--site-menu-toggle-size) / 2)
+  );
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  --menu-content-fade-duration: 0.08s;
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+    0 16px 36px rgba(0, 0, 0, 0.14),
+    0 2px 10px rgba(0, 0, 0, 0.06);
+
+  
+
+  
+}
+
+/* Fonts: Lora for Latin, a Mincho face per language for CJK. Only the current language's CJK font is loaded (see js/core/fonts.js). */
+html,
+html[lang="en"] {
+  --font-body: "Lora", "Noto Serif", "Times New Roman", Georgia, serif;
+  --font-cute: "Chiron GoRound TC", var(--font-body);
+}
+
+html[lang="zh-Hant"] {
+  --font-body: "Lora", "GenRyuMin2 TC", "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-cute: "Chiron GoRound TC", var(--font-body);
+}
+
+html[lang="ko"] {
+  --font-body: "Lora", "MaruBuri", "Noto Serif KR", "Batang", serif;
+  --font-cute: "Chiron GoRound TC", var(--font-body);
+}
+
+html[lang="ja"] {
+  --font-body: "Lora", "GenRyuMin2 PJP", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-cute: "Chiron GoRound TC", var(--font-body);
+}

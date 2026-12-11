@@ -1,86 +1,68 @@
 [
   {
-    "slug": "daikanyama-walk",
+    "slug": "placeholder-1",
     "title": {
-      "zh": "代官山漫步",
-      "en": "Daikanyama Walk",
-      "ja": "代官山の散歩"
-    },
-    "date": "2025-05-13",
-    "author": "cat3lee",
-    "avatar": "🐶",
-    "originalLocale": "zh",
-    "category": "diary",
-    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
-    "description": {
-      "zh": "首頁 Lab 卡片樣式測試用的短描述。",
-      "en": "Short description for testing the home Lab card.",
-      "ja": "ホームの Lab カード表示を確認するための短い説明。"
-    },
-    "status": "active",
-    "highlightOrder": 1
-  },
-  {
-    "slug": "shader-playground-placeholder",
-    "title": {
-      "zh": "Shader Playground",
-      "en": "Shader Playground",
-      "ja": "Shader Playground"
+      "zh": "佔位項目 1",
+      "en": "Placeholder 1",
+      "ja": "プレースホルダー 1",
+      "ko": "플레이스홀더 1"
     },
     "date": "2025-04-21",
     "author": "cat3lee",
-    "avatar": "🧪",
-    "originalLocale": "en",
-    "category": "graphics",
+    "originalLocale": "zh",
+    "category": "placeholder",
     "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "一個用來測試材質、光照和小型圖形實驗的佔位專案。",
-      "en": "A placeholder project for material, lighting, and small graphics experiments.",
-      "ja": "マテリアル、ライティング、小さなグラフィックス実験用の仮プロジェクト。"
+      "zh": "佔位內容。",
+      "en": "Placeholder.",
+      "ja": "仮のテキスト。",
+      "ko": "임시 텍스트."
     },
-    "status": "wip",
-    "highlightOrder": 2
+    "status": "placeholder",
+    "highlightOrder": 1
   },
   {
-    "slug": "flight-control-notes-placeholder",
+    "slug": "placeholder-2",
     "title": {
-      "zh": "Flight Control Notes",
-      "en": "Flight Control Notes",
-      "ja": "Flight Control Notes"
+      "zh": "佔位項目 2",
+      "en": "Placeholder 2",
+      "ja": "プレースホルダー 2",
+      "ko": "플레이스홀더 2"
     },
     "date": "2025-03-09",
     "author": "cat3lee",
-    "avatar": "✈️",
-    "originalLocale": "en",
-    "category": "avionics",
+    "originalLocale": "zh",
+    "category": "placeholder",
     "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "整理飛控邏輯、航電顯示和模擬介面的實驗佔位。",
-      "en": "Placeholder for flight-control logic, avionics display, and simulation UI notes.",
-      "ja": "飛行制御ロジック、航電表示、シミュレーション UI の実験メモ。"
+      "zh": "佔位內容。",
+      "en": "Placeholder.",
+      "ja": "仮のテキスト。",
+      "ko": "임시 텍스트."
     },
-    "status": "testing",
-    "highlightOrder": 3
+    "status": "placeholder",
+    "highlightOrder": 2
   },
   {
-    "slug": "tiny-toolbox-placeholder",
+    "slug": "placeholder-3",
     "title": {
-      "zh": "Tiny Toolbox",
-      "en": "Tiny Toolbox",
-      "ja": "Tiny Toolbox"
+      "zh": "佔位項目 3",
+      "en": "Placeholder 3",
+      "ja": "プレースホルダー 3",
+      "ko": "플레이스홀더 3"
     },
     "date": "2025-02-02",
     "author": "cat3lee",
-    "avatar": "🧰",
-    "originalLocale": "en",
-    "category": "tools",
+    "originalLocale": "zh",
+    "category": "placeholder",
     "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "一些小工具、介面想法和互動原型的集合。",
-      "en": "A collection of small utilities, interface ideas, and interaction prototypes.",
-      "ja": "小さなツール、UI アイデア、インタラクション試作のコレクション。"
+      "zh": "佔位內容。",
+      "en": "Placeholder.",
+      "ja": "仮のテキスト。",
+      "ko": "임시 텍스트."
     },
-    "status": "archived",
-    "highlightOrder": 4
+    "status": "placeholder",
+    "highlightOrder": 3
   }
 ]

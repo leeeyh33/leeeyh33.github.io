@@ -7,7 +7,7 @@
 .post-content {
   max-width: 640px;
   margin: 0 auto;
-  color: rgba(34, 34, 34, 0.88);
+  color: rgba(65, 65, 65, 0.88);
   line-height: 1.8;
   font-size: 1rem;
 }
@@ -42,7 +42,7 @@
 
 .post-content .post-title {
   margin: 0 0 28px;
-  color: rgba(34, 34, 34, 0.94);
+  color: rgba(65, 65, 65, 0.94);
   font-size: 2.1rem;
   font-weight: 600;
   line-height: 1.22;
@@ -93,19 +93,19 @@
 }
 
 .post-meta-link {
-  color: rgba(34, 34, 34, 0.78);
+  color: rgba(65, 65, 65, 0.78);
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
 
 .post-meta-link:hover {
-  color: rgba(34, 34, 34, 0.94);
+  color: rgba(65, 65, 65, 0.94);
 }
 
 .post-content h1:not(.post-title),
 .post-content h2,
 .post-content h3 {
-  color: rgba(34, 34, 34, 0.94);
+  color: rgba(65, 65, 65, 0.94);
   line-height: 1.2;
 }
 
@@ -146,9 +146,9 @@
   max-width: 100%;
   margin: 42px auto;
   padding: 12px 12px 22px;
-  border: 1px solid rgba(34, 34, 34, 0.06);
+  border: 1px solid rgba(65, 65, 65, 0.06);
   border-radius: 6px;
-  background: #ffffff;
+  background: var(--color-bg);
   box-shadow:
     0 12px 28px rgba(15, 23, 42, 0.08),
     0 2px 8px rgba(15, 23, 42, 0.05);
@@ -177,8 +177,8 @@
 
 .post-content blockquote {
   padding-left: 18px;
-  border-left: 2px solid rgba(34, 34, 34, 0.12);
-  color: rgba(34, 34, 34, 0.62);
+  border-left: 2px solid rgba(65, 65, 65, 0.12);
+  color: rgba(65, 65, 65, 0.62);
 }
 
 .post-content code {

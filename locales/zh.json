@@ -24,7 +24,8 @@
     "openMenu": "打開選單",
     "closeMenu": "關閉選單",
     "language": "LANGUAGE",
-    "share": "SHARE"
+    "share": "SHARE",
+    "elsewhere": "ELSEWHERE"
   },
   "footer": {
     "navigation": "頁尾導航"
@@ -35,16 +36,21 @@
     "options": {
       "en": "EN",
       "zh": "中文",
-      "jp": "日本語"
+      "jp": "日本語",
+      "ko": "한국어"
     }
   },
   "home": {
     "intro": {
       "label": "自我介紹",
-      "line1": "你好，我是 Lee。我對圖形學、3D 生成這些方向有興趣。\n另外，我對航空電子系統和飛行控制系統很感興趣。我熟悉現代主流航電與飛控邏輯。",
-      "line2": "我喜歡吃冰塊。我擁有一台私人製冰機。",
-      "line3": "這裡用來記錄我在做的東西、一些零散的想法。",
-      "readInPrefix": "也可閱讀"
+      "heading": "你好，我是 Ivan Lee。",
+      "line1": "我來自深圳，目前在加拿大修讀計算機科學，\n對航空電子與飛行控制系統感興趣。",
+      "line2": "平時喜歡彈鋼琴、聽古典音樂，\n也喜歡打網球、帆船和飛行模擬。\n對航空和航海都有興趣。",
+      "line3": "我非常喜歡狗狗，尤其是馬爾濟斯。\n哦，對了，馬爾濟斯不是毛絨玩具。",
+      "readInPrefix": "也可閱讀",
+      "line4": "另外，我很喜歡吃冰塊，\n並且擁有一台私人製冰機。",
+      "line5": "這裡用來記錄我正在做的事，\n以及一些零散的想法。",
+      "iceMakerLabel": "Frigidaire 製冰機，前往 Costco 商品頁"
     },
     "sections": {
       "timeline": {

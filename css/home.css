@@ -1,3 +1,82 @@
+/* Home page: section skeleton from the old index.css, followed by the original home.css. */
+
+.main-content {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 100px 20px 160px;
+  text-align: center;
+}
+
+.intro-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  font-size: 40px;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.intro-text {
+  width: 100%;
+}
+
+.intro-text p {
+  margin: 0 0 16px;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.intro-text p:last-child {
+  margin-bottom: 0;
+}
+
+.content-section {
+  margin-top: 88px;
+  text-align: left;
+}
+
+.section-title {
+  margin: 0 0 20px;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: rgba(65, 65, 65, 0.94);
+}
+
+.section-placeholder {
+  padding: 28px 24px;
+  border: 1px solid rgba(65, 65, 65, 0.08);
+  border-radius: 20px;
+  background: rgba(253, 253, 252, 0.72);
+  color: rgba(65, 65, 65, 0.66);
+  line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+  .main-content {
+      padding-top: 72px;
+      padding-bottom: 150px;
+    }
+
+  .intro-text p {
+      font-size: 1rem;
+    }
+
+  .content-section {
+      margin-top: 64px;
+    }
+
+  .section-title {
+      font-size: 1.65rem;
+    }
+
+  .section-placeholder {
+      padding: 22px 18px;
+    }
+}
+
 .intro-section {
   max-width: 700px;
   margin: 0 auto;
@@ -21,10 +100,10 @@
 }
 
 .intro-text p {
-  margin: 0 0 18px;
+  margin: 0 0 30px;
   font-size: 1.04rem;
   line-height: 1.9;
-  color: rgba(34, 34, 34, 0.88);
+  color: rgba(65, 65, 65, 0.88);
   white-space: pre-line;
 }
 
@@ -39,7 +118,7 @@
   margin: 26px 0 0;
   font-size: 0.9rem;
   line-height: 1.4;
-  color: rgba(34, 34, 34, 0.56);
+  color: rgba(65, 65, 65, 0.56);
   white-space: normal;
 }
 
@@ -70,7 +149,7 @@
 
 .intro-read-in-separator {
   margin: 0 6px;
-  color: rgba(34, 34, 34, 0.36);
+  color: rgba(65, 65, 65, 0.36);
 }
 
 .main-content {
@@ -83,7 +162,7 @@
   margin-left: calc(50% - 50vw);
   margin-top: 0;
   padding: 88px 0 104px;
-  background: rgb(248, 246, 243);
+  background: var(--color-bg-soft);
 }
 
 .home-sections-inner {
@@ -109,7 +188,7 @@
 
 .section-title-stacked small {
   display: block;
-  color: rgba(34, 34, 34, 0.46);
+  color: rgba(65, 65, 65, 0.46);
   font-size: 0.48em;
   font-weight: 700;
   line-height: 1;
@@ -133,7 +212,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(34, 34, 34, 0.24) transparent;
+  scrollbar-color: rgba(65, 65, 65, 0.24) transparent;
   text-align: left;
 }
 
@@ -147,7 +226,7 @@
 
 .timeline-list::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(34, 34, 34, 0.18);
+  background: rgba(65, 65, 65, 0.18);
 }
 
 .timeline-card {
@@ -155,7 +234,7 @@
   z-index: 1;
   min-height: 124px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(253, 253, 252, 0.94);
   box-shadow: none;
 }
 
@@ -206,7 +285,7 @@
 .timeline-date {
   display: block;
   margin-bottom: 18px;
-  color: #ff5f93;
+  color: var(--color-date);
   font-size: 0.86rem;
   font-weight: 800;
   line-height: 1;
@@ -215,7 +294,7 @@
 
 .timeline-text {
   margin: 0;
-  color: rgba(34, 34, 34, 0.9);
+  color: rgba(65, 65, 65, 0.9);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -246,7 +325,7 @@
 }
 
 .timeline-link-indicator-github {
-  color: rgba(34, 34, 34, 0.88);
+  color: rgba(65, 65, 65, 0.88);
 }
 
 .timeline-link-favicon {
@@ -275,8 +354,8 @@
       to bottom,
       rgba(255, 255, 255, 0) 0,
       rgba(255, 255, 255, 0) 30px,
-      rgba(34, 34, 34, 0.06) 31px,
-      rgba(34, 34, 34, 0.06) 32px
+      rgba(65, 65, 65, 0.06) 31px,
+      rgba(65, 65, 65, 0.06) 32px
     ),
     rgba(255, 255, 255, 0.96);
 }
@@ -303,7 +382,7 @@
 }
 
 .timeline-card-note .timeline-date {
-  color: #ff5f93;
+  color: var(--color-date);
 }
 
 .timeline-card-note .timeline-link-icon,
@@ -326,7 +405,7 @@
 }
 
 .timeline-card-lab .timeline-date {
-  color: #ff5f93;
+  color: var(--color-date);
 }
 
 .timeline-card-x .timeline-card-link {
@@ -356,7 +435,7 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #ffbd42 0%, #ff6d42 100%);
+  background: linear-gradient(135deg, #89F7FE 0%, #5278ED 100%);
   color: transparent;
   font-size: 0;
 }
@@ -425,7 +504,7 @@
   width: 100%;
   aspect-ratio: 1.9 / 1;
   background: #d8f7df;
-  color: rgba(34, 34, 34, 0.9);
+  color: rgba(65, 65, 65, 0.9);
   font-size: 1.22rem;
   font-weight: 900;
   text-align: center;
@@ -460,7 +539,7 @@
   justify-items: center;
   gap: 4px;
   margin-top: 16px;
-  color: rgba(34, 34, 34, 0.34);
+  color: rgba(65, 65, 65, 0.34);
   font-size: 0.82rem;
   line-height: 1.2;
 }
@@ -471,7 +550,7 @@
   justify-content: center;
   width: 18px;
   height: 22px;
-  color: rgba(34, 34, 34, 0.26);
+  color: rgba(65, 65, 65, 0.26);
 }
 
 .timeline-scroll-arrow-icon {
@@ -482,139 +561,6 @@
   stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.home-lab-highlight {
-  display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-columns: 320px;
-  grid-auto-flow: column;
-  gap: 28px 32px;
-  width: 100vw;
-  margin-top: 24px;
-  margin-left: calc(50% - 50vw);
-  padding: 8px clamp(96px, 16vw, 256px) 32px;
-  box-sizing: border-box;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(34, 34, 34, 0.2) transparent;
-  scroll-snap-type: x proximity;
-  text-align: left;
-}
-
-.home-lab-highlight::-webkit-scrollbar {
-  height: 8px;
-}
-
-.home-lab-highlight::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.home-lab-highlight::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(34, 34, 34, 0.16);
-}
-
-.home-lab-card {
-  min-width: 0;
-  scroll-snap-align: start;
-}
-
-.home-lab-card-link {
-  display: flex;
-  flex-direction: column;
-  height: 332px;
-  padding: 0;
-  border: 1px solid rgba(34, 34, 34, 0.08);
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.82);
-  color: inherit;
-  text-decoration: none;
-  box-shadow: none;
-  overflow: hidden;
-  transition: opacity 0.18s ease;
-}
-
-.home-lab-card-link:hover {
-  opacity: 0.94;
-}
-
-.home-lab-status {
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 0.64rem;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.home-lab-status-active {
-  color: #4d9c60;
-  background: rgba(96, 191, 113, 0.16);
-}
-
-.home-lab-status-wip {
-  color: #4c98c4;
-  background: rgba(93, 181, 231, 0.16);
-}
-
-.home-lab-status-testing {
-  color: #c1903d;
-  background: rgba(232, 184, 91, 0.18);
-}
-
-.home-lab-status-archived {
-  color: #7c7f86;
-  background: rgba(126, 132, 143, 0.14);
-}
-
-.home-lab-cover {
-  width: 100%;
-  aspect-ratio: 1.55 / 1;
-  border-radius: 0;
-  overflow: hidden;
-  background: rgba(34, 34, 34, 0.06);
-}
-
-.home-lab-image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.home-lab-title {
-  margin: 15px 16px 8px;
-  color: rgba(34, 34, 34, 0.94);
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.18;
-}
-
-.home-lab-description {
-  margin: 0 16px;
-  color: rgba(75, 84, 94, 0.78);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1.48;
-}
-
-.home-lab-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: auto 16px 0;
-  padding-top: 12px;
-  padding-bottom: 16px;
-}
-
-.home-lab-meta time {
-  flex: 0 0 auto;
-  color: rgba(98, 106, 116, 0.76);
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
 }
 
 .home-notes-highlight {
@@ -635,7 +581,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(34, 34, 34, 0.2) transparent;
+  scrollbar-color: rgba(65, 65, 65, 0.2) transparent;
   scroll-snap-type: x proximity;
 }
 
@@ -649,7 +595,7 @@
 
 .home-polaroid-rail::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(34, 34, 34, 0.16);
+  background: rgba(65, 65, 65, 0.16);
 }
 
 .home-polaroid-card {
@@ -672,7 +618,7 @@
   min-height: 324px;
   padding: 17px 17px 22px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(253, 253, 252, 0.9);
   color: inherit;
   text-align: left;
   text-decoration: none;
@@ -687,7 +633,7 @@
   aspect-ratio: 1.32 / 1;
   border-radius: 3px;
   overflow: hidden;
-  background: rgba(34, 34, 34, 0.06);
+  background: rgba(65, 65, 65, 0.06);
 }
 
 .home-polaroid-image {
@@ -719,7 +665,7 @@
 
 .home-polaroid-title {
   margin: 11px 0 8px;
-  color: rgba(34, 34, 34, 0.9);
+  color: rgba(65, 65, 65, 0.9);
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.28;
@@ -727,60 +673,26 @@
 
 .home-polaroid-date {
   margin: 0;
-  color: rgba(98, 106, 116, 0.74);
+  color: var(--color-date);
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 
-.home-see-more {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  min-width: 142px;
-  margin-top: 34px;
-  padding: 15px 24px;
-  border: none;
-  border-radius: 8px;
-  background: rgb(127, 0, 25);
-  color: rgba(255, 255, 255, 0.96);
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: none;
-  transition: opacity 0.18s ease;
-}
 
-.home-see-more:hover {
-  opacity: 0.94;
-}
 
-.home-see-more-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 1.9rem;
-  font-weight: 900;
-  line-height: 0.7;
-  transform: translateY(-1px);
-}
 
 .site-footer {
   margin-top: 0;
-  background: #ffffff;
+  background: var(--color-bg);
 }
 
 @media (max-width: 480px) {
   .intro-section {
     max-width: 100%;
     min-height: calc(100vh - 190px);
-    padding: 72px 0 96px;
+    padding: 150px 0 96px;
   }
 
   .logo {
@@ -794,7 +706,7 @@
   }
 
   .intro-text p {
-    margin-bottom: 14px;
+    margin-bottom: 24px;
     font-size: 0.98rem;
     line-height: 1.82;
   }
@@ -936,38 +848,6 @@
     font-size: 0.9rem;
   }
 
-  .home-lab-highlight {
-    grid-auto-columns: 260px;
-    gap: 20px;
-    margin-top: 20px;
-    padding: 4px 80px 24px;
-  }
-
-  .home-lab-card-link {
-    height: 292px;
-    padding: 0;
-  }
-
-  .home-lab-cover {
-    aspect-ratio: 1.55 / 1;
-  }
-
-  .home-lab-title {
-    margin: 13px 13px 8px;
-    font-size: 0.98rem;
-  }
-
-  .home-lab-description {
-    margin: 0 13px;
-    font-size: 0.73rem;
-    line-height: 1.48;
-  }
-
-  .home-lab-meta {
-    margin: auto 13px 0;
-    padding-bottom: 13px;
-  }
-
   .home-notes-highlight {
     margin-top: 20px;
   }
@@ -991,17 +871,213 @@
     font-size: 0.72rem;
   }
 
-  .home-see-more {
-    gap: 12px;
-    min-width: 128px;
-    margin-top: 26px;
-    padding: 13px 20px;
-    font-size: 0.9rem;
+
+}
+
+/* Lab section: editorial "news" style (heading row, ruled 3-column cards, view-more link). */
+.home-sections-band .lab-news {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 72px clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
+  background: var(--color-bg);
+}
+
+.home-lab-highlight {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.lab-news-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% / 3);
+  border-top: 1px solid rgba(65, 65, 65, 0.14);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(65, 65, 65, 0.3) transparent;
+}
+
+.lab-news-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.lab-news-grid::-webkit-scrollbar-track {
+  background: rgba(65, 65, 65, 0.06);
+}
+
+.lab-news-grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(65, 65, 65, 0.3);
+}
+
+.lab-news-card {
+  min-width: 0;
+  border-left: 1px solid rgba(65, 65, 65, 0.14);
+  scroll-snap-align: start;
+}
+
+.lab-news-card:last-child {
+  border-right: 1px solid rgba(65, 65, 65, 0.14);
+}
+
+.lab-news-card-link {
+  display: block;
+  padding: 28px 28px 32px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lab-news-cover {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(65, 65, 65, 0.12);
+}
+
+.lab-news-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.lab-news-card-link:hover .lab-news-image {
+  transform: scale(1.03);
+}
+
+.lab-news-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 7px 12px;
+  background: rgba(50, 50, 50, 0.92);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.lab-news-date {
+  display: block;
+  margin-top: 22px;
+  color: rgba(65, 65, 65, 0.9);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.lab-news-card-title {
+  margin: 14px 0 0;
+  color: rgba(65, 65, 65, 0.9);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.lab-news-more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 56px;
+  color: rgba(65, 65, 65, 0.9);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.lab-news-more:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 860px) {
+  .lab-news-grid {
+    grid-auto-columns: 82%;
   }
 
-  .home-see-more-arrow {
-    width: 12px;
-    height: 12px;
-    font-size: 1.65rem;
+  .lab-news-card-link {
+    padding: 20px;
   }
+}
+
+/* Notes uses the same "view more" link as Lab; its section is not padded, so give the link the same side inset. */
+#notes .lab-news-more {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
+}
+
+/* Lab and Notes titles sit on the left, on the same inset as the Lab cards. */
+#lab .section-title,
+#notes .section-title {
+  justify-items: start;
+  text-align: left;
+}
+
+#notes .section-title {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
+}
+
+/* The first line of the intro stands alone as a headline. */
+.intro-text .intro-heading {
+  margin: 0 0 56px;
+  color: var(--color-text);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .intro-text .intro-heading {
+    margin-bottom: 40px;
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Easter egg: the ice maker next to "personal ice maker". Both images share one canvas, so the body never moves when the lid swaps. */
+.ice-maker {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  margin: -18px 0 -3px 8px;
+  vertical-align: bottom;
+  line-height: 0;
+}
+
+.ice-maker-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.2s ease;
+}
+
+.ice-maker-open {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.ice-maker:hover .ice-maker-open,
+.ice-maker:focus-visible .ice-maker-open {
+  opacity: 1;
+}
+
+.ice-maker:hover .ice-maker-closed,
+.ice-maker:focus-visible .ice-maker-closed {
+  opacity: 0;
+}
+
+.ice-maker:focus-visible {
+  outline: 2px solid rgba(65, 65, 65, 0.3);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
