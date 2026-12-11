@@ -11,6 +11,11 @@
     "avatar": "🐶",
     "originalLocale": "zh",
     "category": "diary",
+    "categoryLabel": {
+      "zh": "日記",
+      "en": "diary",
+      "ja": "日記"
+    },
     "cover": "./assets/images/daikanyama-walk/IMG_3070.jpg",
     "highlight": true,
     "highlightOrder": 1

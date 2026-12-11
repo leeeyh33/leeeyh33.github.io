@@ -136,15 +136,19 @@ const loadPost = async () => {
     const html = renderMarkdown(markdown);
 
     if (postContent) {
-      const categoryLabel = postMeta.category && typeof window.t === "function"
-        ? window.t(`notesPage.tabs.${postMeta.category}`) || postMeta.category
-        : postMeta.category || "";
+      const categoryLabel = window.siteContentUtils.getLocalizedCategoryLabel(postMeta);
       const categoryTag = postMeta.category
         ? `<span class="post-category-tag post-category-tag-${postMeta.category}">${categoryLabel}</span>`
         : "";
 
       postContent.innerHTML = `
         <header class="post-header">
+          <a class="page-back-button" href="notes.html" data-i18n-aria-label="common.back" aria-label="返回">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="page-back-icon" aria-hidden="true">
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>
+              <path d="M9 14 4 9l5-5"></path>
+            </svg>
+          </a>
           <h1 class="post-title">${localizedTitle}</h1>
           ${categoryTag}
           <div class="post-meta">

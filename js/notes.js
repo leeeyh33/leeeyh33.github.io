@@ -3,4 +3,6 @@ window.createCollectionPage({
   headingKey: "notesPage.heading",
   stateKey: "notes-page-state",
   collectionKey: "notes",
+  showCategoryLabel: true,
+  useDisplayDate: true,
 });

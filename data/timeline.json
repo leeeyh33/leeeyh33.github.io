@@ -1,6 +1,9 @@
 [
   {
     "date": "2026-04-30",
+    "type": "x",
+    "author": "Lee",
+    "handle": "@Leexmcjz",
     "text": {
       "zh": "在三得利音樂廳聽了貝五，柴一和拉二！",
       "en": "Beethoven 5, Tchaik 1, and Rach 2 at Suntory Hall!",
@@ -33,6 +36,73 @@
       "zh": "Timeline 佔位內容 02：這裡可以記錄一次小更新。",
       "en": "Timeline placeholder 02: a small update can be recorded here.",
       "ja": "Timeline 仮テキスト 02：小さな更新をここに記録できます。"
+    }
+  },
+  {
+    "date": "2024-12-30",
+    "type": "x",
+    "author": "catnose",
+    "handle": "@catnose99",
+    "text": {
+      "zh": "ウェブ上で気軽にAIサービスを作ったり、遊んだりできるやつを公開しました！\n暇つぶしにぜひ使ってみてください！",
+      "en": "I released a small place to casually make and play with AI services on the web.\nTry it when you have a moment.",
+      "ja": "ウェブ上で気軽にAIサービスを作ったり、遊んだりできるやつを公開しました！\n暇つぶしにぜひ使ってみてください！"
+    },
+    "preview": {
+      "domain": "dare-ai.com",
+      "title": {
+        "zh": "だれでもAIめーかー",
+        "en": "AI Maker for Everyone",
+        "ja": "だれでもAIめーかー"
+      }
+    },
+    "href": "https://x.com/",
+    "label": {
+      "zh": "打開 X",
+      "en": "Open X",
+      "ja": "X を開く"
+    }
+  },
+  {
+    "date": "2024-11-05",
+    "text": {
+      "zh": "外部網站佔位：YouTube 影片測試。",
+      "en": "External placeholder: YouTube video test.",
+      "ja": "外部サイト仮データ：YouTube 動画テスト。"
+    },
+    "href": "https://www.youtube.com/",
+    "label": {
+      "zh": "打開 YouTube",
+      "en": "Open YouTube",
+      "ja": "YouTube を開く"
+    }
+  },
+  {
+    "date": "2024-10-12",
+    "text": {
+      "zh": "外部網站佔位：GitHub 專案測試。",
+      "en": "External placeholder: GitHub project test.",
+      "ja": "外部サイト仮データ：GitHub プロジェクトテスト。"
+    },
+    "href": "https://github.com/",
+    "label": {
+      "zh": "打開 GitHub",
+      "en": "Open GitHub",
+      "ja": "GitHub を開く"
+    }
+  },
+  {
+    "date": "2024-09-08",
+    "text": {
+      "zh": "Lab 內部連結佔位：測試燒杯 icon。",
+      "en": "Lab internal placeholder: beaker icon test.",
+      "ja": "Lab 内部リンク仮データ：フラスコアイコンテスト。"
+    },
+    "href": "./post.html?collection=lab&slug=daikanyama-walk",
+    "label": {
+      "zh": "打開 Lab 測試項目",
+      "en": "Open Lab test item",
+      "ja": "Lab テスト項目を開く"
     }
   }
 ]

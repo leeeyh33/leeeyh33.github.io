@@ -41,8 +41,8 @@
   "home": {
     "intro": {
       "label": "About",
-      "line1": "Hello, I’m Lee. I’m interested in computer graphics and 3D generation.",
-      "line2": "I’m also passionate about avionics and flight control systems, and I’m familiar with modern avionics and flight control logic.",
+      "line1": "Hello, I’m Lee. I’m interested in computer graphics and 3D generation.\nI’m also passionate about avionics and flight control systems, and I’m familiar with modern avionics and flight control logic.",
+      "line2": "I like eating ice cubes. I own a personal ice maker.",
       "line3": "This place is for documenting things I’m building and some scattered thoughts along the way.",
       "readInPrefix": "Read in"
     },

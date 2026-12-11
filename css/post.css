@@ -13,8 +13,31 @@
 }
 
 .post-header {
+  position: relative;
   max-width: 640px;
   margin: 0 auto 48px;
+}
+
+.post-header .page-back-button {
+  position: absolute;
+  top: 0.18em;
+  left: -44px;
+  z-index: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+
+.post-header .page-back-button:hover {
+  transform: translateX(-1px);
+}
+
+.post-header .page-back-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .post-content .post-title {
@@ -173,6 +196,15 @@
 
   .post-header {
     margin-bottom: 38px;
+  }
+
+  .post-header .page-back-button {
+    left: -2px;
+    transform: translateX(-100%);
+  }
+
+  .post-header .page-back-button:hover {
+    transform: translateX(calc(-100% - 1px));
   }
 
   .post-content .post-title {

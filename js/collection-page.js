@@ -5,6 +5,8 @@ window.createCollectionPage = ({
   collectionKey,
   gridSelector = "#notes-grid",
   tabsSelector = ".notes-tab",
+  showCategoryLabel = false,
+  useDisplayDate = false,
 }) => {
   const grid = document.querySelector(gridSelector);
   const tabs = document.querySelectorAll(tabsSelector);
@@ -17,6 +19,13 @@ window.createCollectionPage = ({
   const createCard = (post) => {
     const localizedTitle = contentUtils.getLocalizedTitle(post);
     const postParams = new URLSearchParams({ slug: post.slug });
+    const categoryLabel = contentUtils.getLocalizedCategoryLabel(post);
+    const categoryMarkup = showCategoryLabel && categoryLabel
+      ? `<span class="note-card-category note-card-category-${post.category}">${categoryLabel}</span>`
+      : "";
+    const dateLabel = useDisplayDate
+      ? contentUtils.formatDisplayDate(post.date)
+      : contentUtils.formatLocalizedPublishedDate(post.date);
 
     // Keep the collection in the URL so post.html can read the right metadata file first.
     if (collectionKey) {
@@ -31,8 +40,9 @@ window.createCollectionPage = ({
               <img src="${contentUtils.resolveAssetPath(post.cover)}" alt="${window.t("notesPage.coverAlt", { title: localizedTitle })}" class="note-paper-image">
             </div>
           </div>
+          ${categoryMarkup}
           <h2 class="note-card-title">${localizedTitle}</h2>
-          <p class="note-card-meta">${contentUtils.formatLocalizedPublishedDate(post.date)}</p>
+          <p class="note-card-meta">${dateLabel}</p>
         </a>
       </article>
     `;

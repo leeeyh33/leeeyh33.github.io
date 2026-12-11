@@ -23,6 +23,15 @@ window.siteContentUtils = (() => {
     return item.title || "";
   };
 
+  const getLocalizedCategoryLabel = (item) => {
+    if (item.categoryLabel && typeof item.categoryLabel === "object") {
+      const locale = getLocale();
+      return item.categoryLabel[locale] || item.categoryLabel[item.originalLocale] || Object.values(item.categoryLabel)[0] || "";
+    }
+
+    return item.categoryLabel || item.category || "";
+  };
+
   const formatDateParts = (dateString) => {
     const date = new Date(dateString);
 
@@ -53,6 +62,7 @@ window.siteContentUtils = (() => {
     formatDisplayDate,
     formatLocalizedPublishedDate,
     getLocale,
+    getLocalizedCategoryLabel,
     getLocalizedTitle,
     resolveAssetPath,
   };

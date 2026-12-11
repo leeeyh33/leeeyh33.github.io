@@ -11,6 +11,76 @@
     "avatar": "🐶",
     "originalLocale": "zh",
     "category": "diary",
-    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg"
+    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
+    "description": {
+      "zh": "首頁 Lab 卡片樣式測試用的短描述。",
+      "en": "Short description for testing the home Lab card.",
+      "ja": "ホームの Lab カード表示を確認するための短い説明。"
+    },
+    "status": "active",
+    "highlightOrder": 1
+  },
+  {
+    "slug": "shader-playground-placeholder",
+    "title": {
+      "zh": "Shader Playground",
+      "en": "Shader Playground",
+      "ja": "Shader Playground"
+    },
+    "date": "2025-04-21",
+    "author": "cat3lee",
+    "avatar": "🧪",
+    "originalLocale": "en",
+    "category": "graphics",
+    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
+    "description": {
+      "zh": "一個用來測試材質、光照和小型圖形實驗的佔位專案。",
+      "en": "A placeholder project for material, lighting, and small graphics experiments.",
+      "ja": "マテリアル、ライティング、小さなグラフィックス実験用の仮プロジェクト。"
+    },
+    "status": "wip",
+    "highlightOrder": 2
+  },
+  {
+    "slug": "flight-control-notes-placeholder",
+    "title": {
+      "zh": "Flight Control Notes",
+      "en": "Flight Control Notes",
+      "ja": "Flight Control Notes"
+    },
+    "date": "2025-03-09",
+    "author": "cat3lee",
+    "avatar": "✈️",
+    "originalLocale": "en",
+    "category": "avionics",
+    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
+    "description": {
+      "zh": "整理飛控邏輯、航電顯示和模擬介面的實驗佔位。",
+      "en": "Placeholder for flight-control logic, avionics display, and simulation UI notes.",
+      "ja": "飛行制御ロジック、航電表示、シミュレーション UI の実験メモ。"
+    },
+    "status": "testing",
+    "highlightOrder": 3
+  },
+  {
+    "slug": "tiny-toolbox-placeholder",
+    "title": {
+      "zh": "Tiny Toolbox",
+      "en": "Tiny Toolbox",
+      "ja": "Tiny Toolbox"
+    },
+    "date": "2025-02-02",
+    "author": "cat3lee",
+    "avatar": "🧰",
+    "originalLocale": "en",
+    "category": "tools",
+    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
+    "description": {
+      "zh": "一些小工具、介面想法和互動原型的集合。",
+      "en": "A collection of small utilities, interface ideas, and interaction prototypes.",
+      "ja": "小さなツール、UI アイデア、インタラクション試作のコレクション。"
+    },
+    "status": "archived",
+    "highlightOrder": 4
   }
 ]

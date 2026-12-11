@@ -16,7 +16,6 @@ const siteDrawerLinks = document.querySelectorAll(".site-drawer-link");
 const navbarLinks = document.querySelectorAll(".site-navbar-link, .site-navbar-brand, .site-drawer-link");
 const navigationLinks = [...pillMenuLinks, ...navbarLinks];
 const footerHomeLinks = document.querySelectorAll('.footer-link-icon-only[href="#home"]');
-const pageBackButton = document.querySelector(".page-back-button");
 const introReadIn = document.querySelector(".intro-read-in");
 const introReadInLinksWrap = document.querySelector(".intro-read-in-links");
 const introReadInLinks = document.querySelectorAll(".intro-read-in-link[data-lang]");
@@ -24,14 +23,6 @@ const homeLabHighlight = document.querySelector("#home-lab-highlight");
 const homeNotesHighlight = document.querySelector("#home-notes-highlight");
 const contentUtils = window.siteContentUtils;
 const homeLabProjects = [];
-const homeNoteCategoryLabels = {
-  diary: "Diary",
-  life: "Diary",
-  flight: "Thoughts",
-  reading: "Diary",
-  thoughts: "Thoughts",
-  others: "Diary",
-};
 let closeTimerId = null;
 let closeCleanupTimerId = null;
 let languageCloseTimerId = null;
@@ -229,6 +220,7 @@ const renderHomeLabHighlights = () => {
     const title = getLocalizedObjectText(project.title);
     const description = getLocalizedObjectText(project.description);
     const coverPath = contentUtils.resolveAssetPath(project.cover);
+    const status = project.status || "active";
 
     return `
       <article class="home-lab-card">
@@ -240,12 +232,32 @@ const renderHomeLabHighlights = () => {
           <p class="home-lab-description">${description}</p>
           <div class="home-lab-meta">
             <time datetime="${project.date}">${contentUtils.formatDisplayDate(project.date)}</time>
-            <strong class="home-lab-status home-lab-status-${project.status}">${project.status}</strong>
+            <strong class="home-lab-status home-lab-status-${status}">${status}</strong>
           </div>
         </a>
       </article>
     `;
   }).join("");
+};
+
+const loadHomeLabProjects = async () => {
+  if (!homeLabHighlight) {
+    return;
+  }
+
+  try {
+    const response = await fetch("./data/lab.json");
+
+    if (!response.ok) {
+      throw new Error("Failed to load lab projects");
+    }
+
+    homeLabProjects.splice(0, homeLabProjects.length, ...await response.json());
+    renderHomeLabHighlights();
+  } catch (error) {
+    homeLabProjects.splice(0, homeLabProjects.length);
+    renderHomeLabHighlights();
+  }
 };
 
 const renderHomeHighlights = () => {
@@ -273,8 +285,8 @@ const renderHomeHighlights = () => {
   const cards = posts.map((post, index) => {
     const localizedTitle = contentUtils.getLocalizedTitle(post);
     const coverPath = contentUtils.resolveAssetPath(post.cover);
-    const categoryLabel = homeNoteCategoryLabels[post.category] || homeNoteCategoryLabels.diary;
-    const categoryKey = categoryLabel.toLowerCase();
+    const categoryLabel = contentUtils.getLocalizedCategoryLabel(post);
+    const categoryKey = String(post.category || "diary").toLowerCase();
     const href = post.isPlaceholder ? "notes.html" : `./post.html?slug=${post.slug}`;
     const rotation = [-1.4, 0.5, -0.8, 1.1, -0.5, 0.8][index % 6];
 
@@ -597,10 +609,10 @@ if (homeNotesHighlight) {
 if (homeLabHighlight) {
   if (window.i18nReady && typeof window.i18nReady.then === "function") {
     window.i18nReady.then(() => {
-      renderHomeLabHighlights();
+      loadHomeLabProjects();
     });
   } else {
-    renderHomeLabHighlights();
+    loadHomeLabProjects();
   }
 
   window.addEventListener("i18n:change", renderHomeLabHighlights);
@@ -619,13 +631,17 @@ if (footerHomeLinks.length > 0) {
   });
 }
 
-if (pageBackButton) {
-  pageBackButton.addEventListener("click", (event) => {
-    if (window.history.length <= 1) {
-      return;
-    }
+document.addEventListener("click", (event) => {
+  const pageBackButton = event.target.closest(".page-back-button");
 
-    event.preventDefault();
-    window.history.back();
-  });
-}
+  if (!pageBackButton) {
+    return;
+  }
+
+  if (window.history.length <= 1) {
+    return;
+  }
+
+  event.preventDefault();
+  window.history.back();
+});
