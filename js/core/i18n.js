@@ -80,12 +80,27 @@ const loadMessages = async (locale) => {
   return response.json();
 };
 
-export const setLocale = async (locale) => {
+// First visit: follow the browser's language list (any Chinese variant uses the Traditional Chinese text).
+// Keep in sync with the inline script in each HTML <head>.
+export const detectLocale = () => {
+  const languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+
+  for (const language of languages) {
+    const code = String(language).toLowerCase().split("-")[0];
+    if (SUPPORTED_LOCALES.has(code)) return code;
+  }
+
+  return DEFAULT_LOCALE;
+};
+
+export const setLocale = async (locale, { persist = true } = {}) => {
   const nextLocale = SUPPORTED_LOCALES.has(locale) ? locale : DEFAULT_LOCALE;
 
   messages = await loadMessages(nextLocale);
   currentLocale = nextLocale;
-  localStorage.setItem(STORAGE_KEY, nextLocale);
+  if (persist) {
+    localStorage.setItem(STORAGE_KEY, nextLocale);
+  }
   document.documentElement.lang = nextLocale === "zh" ? "zh-Hant" : nextLocale;
   loadLocaleFonts(nextLocale);
   applyTranslations();
@@ -100,9 +115,11 @@ export const whenI18nReady = () => readyPromise;
 
 export const initI18n = () => {
   const saved = localStorage.getItem(STORAGE_KEY);
-  const initial = saved && SUPPORTED_LOCALES.has(saved) ? saved : DEFAULT_LOCALE;
+  const hasSaved = Boolean(saved && SUPPORTED_LOCALES.has(saved));
+  const initial = hasSaved ? saved : detectLocale();
 
-  readyPromise = setLocale(initial).catch(() => {
+  // An auto-detected language is not saved, so it keeps following the browser until the visitor picks one.
+  readyPromise = setLocale(initial, { persist: hasSaved }).catch(() => {
     currentLocale = DEFAULT_LOCALE;
     document.documentElement.lang = "zh-Hant";
   });

@@ -7,14 +7,14 @@
   },
   "nav": {
     "home": "Home",
-    "lab": "Lab",
-    "notes": "Notes",
+    "lab": "Projects",
+    "notes": "Blog",
     "contact": "Contact me"
   },
   "navSub": {
     "home": "首頁",
-    "lab": "實驗室",
-    "notes": "筆記",
+    "lab": "專案",
+    "notes": "部落格",
     "contact": "聯絡我"
   },
   "menu": {
@@ -54,34 +54,37 @@
     },
     "sections": {
       "timeline": {
-        "title": "Timeline",
-        "subtitle": "時間線",
+        "title": "Posts",
+        "subtitle": "貼文",
         "scrollHint": "往下翻翻看～"
       },
       "lab": {
-        "title": "Lab",
-        "placeholder": "專案實驗和作品會放在這裡。",
+        "title": "Projects",
         "slideHint": "右邊還有喔～",
-        "seeMore": "還有更多"
+        "links": {
+          "page": "專案頁面",
+          "code": "原始碼",
+          "paper": "論文"
+        },
+        "coverAlt": "{title} 封面",
+        "seeMore": "查看全部專案"
       },
       "notes": {
-        "title": "Notes",
+        "title": "Blog",
         "placeholder": "文字、想法和小更新會放在這裡。",
         "slideHint": "右邊還有喔～",
         "seeMore": "還有更多"
+      },
+      "articles": {
+        "title": "Articles",
+        "subtitle": "文章"
       }
     }
   },
-  "labPage": {
-    "title": "cat3lee Lab",
-    "eyebrow": "cat3lee",
-    "heading": "Lab",
-    "subtitle": "專門放實驗、原型和各種建造中的作品。"
-  },
   "notesPage": {
-    "title": "cat3lee Notes",
-    "categories": "筆記分類",
-    "heading": "Notes",
+    "title": "cat3lee Blog",
+    "categories": "部落格分類",
+    "heading": "Blog",
     "tabs": {
       "all": "全部",
       "diary": "日記"
@@ -97,5 +100,9 @@
     "loadError": "無法載入這篇文章。",
     "translatedNotice": "此頁為翻譯",
     "viewOriginal": "查看原文"
+  },
+  "labPage": {
+    "title": "cat3lee Projects",
+    "heading": "Projects"
   }
 }

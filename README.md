@@ -6,7 +6,7 @@ Personal static site for `cat3lee`, hosted as a GitHub Pages style project.
 
 ```text
 .
-├── index.html / lab.html / notes.html / post.html   # Only each page's own <main>
+├── index.html / notes.html / post.html   # Only each page's own <main>
 ├── assets/
 │   ├── fonts/              # Subset WOFF2 fonts (generated) + licenses/
 │   └── images/             # Site images and post covers
@@ -42,7 +42,6 @@ Run it locally with any static server, for example `python3 -m http.server 8000`
 Lab and Notes are separate collections:
 
 - `index.html` Timeline -> `js/components/timeline.js` -> `data/timeline.json`
-- `lab.html` -> `js/pages/lab.js` -> `data/lab.json`
 - `notes.html` -> `js/pages/notes.js` -> `data/notes.json`
 
 Both collection pages use `js/components/collection-page.js` for the card grid. Cards link to `post.html` with both a `slug` and a `collection` query parameter, for example:

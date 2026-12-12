@@ -1,4 +1,4 @@
-// Lab and Notes highlight sections on the home page.
+// Projects and Notes highlight sections on the home page.
 
 import { loadCollection } from "../core/content.js";
 import {
@@ -13,41 +13,66 @@ import { onLocaleChange, t, whenI18nReady } from "../core/i18n.js";
 
 const POLAROID_ROTATIONS = [-1.4, 0.5, -0.8, 1.1, -0.5, 0.8];
 
-const renderPlaceholder = (container, key) => {
-  container.innerHTML = `<div class="section-placeholder">${t(key)}</div>`;
+// Nothing to show yet: leave the section body empty (title and "see more" link stay).
+const renderPlaceholder = (container) => {
+  container.innerHTML = "";
 };
 
-const renderLab = (container, projects) => {
+// Projects: newest first, one long scrolling list (no separate page).
+const renderLab = (container, allProjects, limit = Infinity) => {
+  const projects = [...allProjects].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, limit);
   if (projects.length === 0) {
-    renderPlaceholder(container, "home.sections.lab.placeholder");
+    renderPlaceholder(container);
     return;
   }
 
-  const cards = sortByHighlight(projects).map((project) => {
-    const title = getLocalizedText(project.title);
-    const tag = String(project.category || project.status || "").toLowerCase();
-    const month = String(project.date || "").slice(0, 7).replace("-", ".");
+  const sorted = [...projects].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const years = [];
 
-    return `
-      <article class="lab-news-card">
-        <a class="lab-news-card-link" href="lab.html">
-          <div class="lab-news-cover">
-            <img src="${resolveAssetPath(project.cover)}" alt="${title}" class="lab-news-image">
-            ${tag ? `<span class="lab-news-tag">${tag}</span>` : ""}
-          </div>
-          <time class="lab-news-date" datetime="${project.date}">${month}</time>
-          <h3 class="lab-news-card-title">${title}</h3>
-        </a>
-      </article>
-    `;
-  }).join("");
+  sorted.forEach((project) => {
+    const year = String(project.date || "").slice(0, 4);
+    let group = years.find((entry) => entry.year === year);
 
-  container.innerHTML = `<div class="lab-news-grid">${cards}</div>`;
+    if (!group) {
+      group = { year, items: [] };
+      years.push(group);
+    }
+
+    group.items.push(project);
+  });
+
+  container.innerHTML = years.map(({ year, items }) => `
+    <div class="project-year">
+      <div class="project-list">
+        ${items.map((project) => {
+          const title = getLocalizedText(project.title);
+          const description = getLocalizedText(project.description);
+          const cover = project.cover
+            ? `<img src="${resolveAssetPath(project.cover)}" alt="${t("home.sections.lab.coverAlt", { title })}" class="project-cover-image">`
+            : "";
+          const links = (project.links || []).map((link) => `
+            <a class="project-link" href="${link.url}"${/^https?:/.test(link.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>
+              <span class="project-link-text">${t(`home.sections.lab.links.${link.type}`)}</span><span class="project-link-arrow" aria-hidden="true">↗</span>
+            </a>`).join("");
+
+          return `
+            <article class="project-item">
+              <div class="project-cover">${cover}</div>
+              <div class="project-body">
+                <h4 class="project-title">${title}</h4>
+                ${description ? `<p class="project-description">${description}</p>` : ""}
+                ${links ? `<div class="project-links">${links}</div>` : ""}
+              </div>
+            </article>`;
+        }).join("")}
+      </div>
+    </div>
+  `).join("");
 };
 
 const renderNotes = (container, posts) => {
   if (posts.length === 0) {
-    renderPlaceholder(container, "home.sections.notes.placeholder");
+    renderPlaceholder(container);
     return;
   }
 
@@ -100,7 +125,13 @@ const mountSection = async (container, collectionName, render) => {
   onLocaleChange(() => render(container, items));
 };
 
+const HOME_PROJECT_LIMIT = 4;
+
+// limit = how many projects to show (the home page shows 4, the Projects page shows all).
+export const mountProjects = (container, limit = Infinity) => {
+  mountSection(container, "lab", (target, items) => renderLab(target, items, limit));
+};
+
 export const initHomeHighlights = () => {
-  mountSection(document.querySelector("#home-lab-highlight"), "lab", renderLab);
-  mountSection(document.querySelector("#home-notes-highlight"), "notes", renderNotes);
+  mountProjects(document.querySelector("#home-lab-highlight"), HOME_PROJECT_LIMIT);
 };

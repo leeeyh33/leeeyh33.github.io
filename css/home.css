@@ -233,7 +233,7 @@
   position: relative;
   z-index: 1;
   min-height: 124px;
-  border-radius: 18px;
+  border-radius: 0;
   background: rgba(253, 253, 252, 0.94);
   box-shadow: none;
 }
@@ -451,6 +451,7 @@
   font-size: 1rem;
   font-weight: 800;
   line-height: 1.1;
+  letter-spacing: 0.01em;
 }
 
 .timeline-x-author small {
@@ -458,6 +459,7 @@
   font-size: 0.86rem;
   font-weight: 700;
   line-height: 1.1;
+  letter-spacing: 0.01em;
 }
 
 .timeline-x-corner-icon {
@@ -739,7 +741,7 @@
 
   .timeline-card {
     min-height: 0;
-    border-radius: 7px;
+    border-radius: 0;
   }
 
   .timeline-card-content {
@@ -878,9 +880,9 @@
 .home-sections-band .lab-news {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 72px clamp(24px, 5vw, 80px);
+  padding: 44px clamp(24px, 5vw, 80px);
   box-sizing: border-box;
-  background: var(--color-bg);
+  background: var(--color-bg-soft);
 }
 
 .home-lab-highlight {
@@ -888,92 +890,97 @@
   margin-top: 24px;
 }
 
-.lab-news-grid {
+/* Projects: yearly groups, cover on the left, details on the right. */
+.project-year {
+  margin-top: 40px;
+}
+
+.project-year-title {
+  margin: 0 0 36px;
+  color: var(--color-text-soft);
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.project-list {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc(100% / 3);
-  border-top: 1px solid rgba(65, 65, 65, 0.14);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(65, 65, 65, 0.3) transparent;
+  gap: 40px;
 }
 
-.lab-news-grid::-webkit-scrollbar {
-  height: 6px;
+.project-item {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
 }
 
-.lab-news-grid::-webkit-scrollbar-track {
-  background: rgba(65, 65, 65, 0.06);
-}
-
-.lab-news-grid::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: rgba(65, 65, 65, 0.3);
-}
-
-.lab-news-card {
-  min-width: 0;
-  border-left: 1px solid rgba(65, 65, 65, 0.14);
-  scroll-snap-align: start;
-}
-
-.lab-news-card:last-child {
-  border-right: 1px solid rgba(65, 65, 65, 0.14);
-}
-
-.lab-news-card-link {
-  display: block;
-  padding: 28px 28px 32px;
-  color: inherit;
-  text-decoration: none;
-}
-
-.lab-news-cover {
-  position: relative;
-  aspect-ratio: 4 / 3;
+.project-cover {
+  aspect-ratio: 8 / 5;
   overflow: hidden;
-  background: rgba(65, 65, 65, 0.12);
+  border: 1px solid rgba(65, 65, 65, 0.14);
+  border-radius: 6px;
+  background: var(--color-bg-soft);
 }
 
-.lab-news-image {
+.project-cover-image {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
 }
 
-.lab-news-card-link:hover .lab-news-image {
-  transform: scale(1.03);
+.project-title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.45;
 }
 
-.lab-news-tag {
-  position: absolute;
-  top: 0;
-  right: 0;
-  padding: 7px 12px;
-  background: rgba(50, 50, 50, 0.92);
-  color: #fff;
-  font-size: 0.8rem;
-  line-height: 1;
-}
-
-.lab-news-date {
-  display: block;
-  margin-top: 22px;
-  color: rgba(65, 65, 65, 0.9);
-  font-size: 0.95rem;
-  line-height: 1;
-}
-
-.lab-news-card-title {
-  margin: 14px 0 0;
-  color: rgba(65, 65, 65, 0.9);
+.project-description,
+.project-meta {
+  margin: 10px 0 0;
+  color: var(--color-text-soft);
   font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.7;
+}
+
+.project-meta {
+  font-style: italic;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.project-link-text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.project-link-arrow {
+  font-size: 0.95em;
+}
+
+.project-link:hover {
+  opacity: 0.6;
 }
 
 .lab-news-more {
@@ -994,12 +1001,13 @@
 }
 
 @media (max-width: 860px) {
-  .lab-news-grid {
-    grid-auto-columns: 82%;
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .lab-news-card-link {
-    padding: 20px;
+  .project-list {
+    gap: 44px;
   }
 }
 
@@ -1012,7 +1020,7 @@
 }
 
 /* Lab and Notes titles sit on the left, on the same inset as the Lab cards. */
-#lab .section-title,
+.lab-news .section-title,
 #notes .section-title {
   justify-items: start;
   text-align: left;
@@ -1080,4 +1088,226 @@
   outline: 2px solid rgba(65, 65, 65, 0.3);
   outline-offset: 4px;
   border-radius: 6px;
+}
+
+/* Projects: a centred reading column with breathing room on both sides, a rule under the title like the reference. */
+.lab-news > * {
+  width: 100%;
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+.lab-news .section-title {
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(65, 65, 65, 0.14);
+}
+
+.lab-news .home-lab-highlight {
+  margin-top: 0;
+}
+
+.lab-news .project-year:first-child {
+  margin-top: 48px;
+}
+
+@media (max-width: 860px) {
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* Everything inside Projects reads from the left edge. */
+.lab-news,
+.lab-news .section-title,
+.lab-news .project-year,
+.lab-news .project-body {
+  text-align: left;
+}
+
+.lab-news .section-title {
+  justify-items: start;
+}
+
+/* Blog page: same soft band as the home page, starting below the navbar. */
+.blog-page .blog-band {
+  min-height: 100vh;
+  padding-top: 168px;
+  box-sizing: border-box;
+}
+
+.blog-page .notes-grid {
+  margin-top: 72px;
+  text-align: left;
+}
+
+.blog-page .notes-grid:not(:has(.note-card)) {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .blog-page .blog-band {
+    padding-top: 128px;
+  }
+}
+
+/* Home page: Projects is now the only block in the band, so trim the band's own padding and the list's top gap. */
+.home-sections-band:has(#lab) {
+  padding: 16px 0 24px;
+}
+
+.lab-news .project-year:first-child {
+  margin-top: 32px;
+}
+
+/* "View full archive" link under the Projects list. */
+.project-archive-link {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 48px;
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: opacity 0.18s ease;
+}
+
+.project-archive-link:hover {
+  opacity: 0.6;
+}
+
+.project-archive-arrow {
+  font-weight: 400;
+}
+
+/* Projects page: white down to the end of the list block, grey strip below it. */
+.lab-page .blog-band {
+  min-height: 0;
+  padding: 96px 0 0;
+  background: var(--color-bg);
+}
+
+.lab-page .lab-news {
+  background: var(--color-bg);
+  padding-top: 56px;
+  padding-bottom: 88px;
+  min-height: calc(100vh - 96px);
+}
+
+@media (max-width: 480px) {
+  .lab-page .blog-band {
+    padding-top: 88px;
+  }
+}
+
+/* Projects page only: everything below the white block is one grey area, footer included. */
+body:has(.lab-page) .site-footer {
+  margin-top: 0;
+  background: var(--color-bg-soft);
+}
+
+/* Blog page: plain white background; cards get a hairline border so they stay visible on white. */
+.blog-page .blog-band {
+  background: var(--color-bg);
+}
+
+.blog-page .timeline-card {
+  border: 1px solid rgba(65, 65, 65, 0.12);
+}
+
+/* Articles: ruled rows (date + title); hover shades the row and marks its left edge. */
+.blog-page .articles-section {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
+}
+
+.articles-section > * {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.articles-list {
+  margin-top: 40px;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.article-row {
+  position: relative;
+  border-top: 1px solid rgba(65, 65, 65, 0.14);
+}
+
+/* The hovered row gets a heavier dark rule along its bottom edge. */
+.article-row::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--color-text);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.article-row:hover::after,
+.article-row:focus-within::after {
+  opacity: 1;
+}
+
+.article-row:last-child {
+  border-bottom: 1px solid rgba(65, 65, 65, 0.14);
+}
+
+.article-link {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  margin: 0 -16px;
+  padding: 26px 16px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.article-link:hover,
+.article-link:focus-visible {
+  background: var(--color-bg-soft);
+  box-shadow: inset 2px 0 0 var(--color-text);
+}
+
+.article-link:active {
+  background: rgba(65, 65, 65, 0.1);
+  box-shadow: inset 2px 0 0 var(--color-text);
+}
+
+.article-date {
+  color: var(--color-text-soft);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.article-title {
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .article-link {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
 }

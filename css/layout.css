@@ -64,6 +64,33 @@
   border-radius: 8px;
 }
 
+/* "Blog" link sits just left of the menu icon, vertically centred on it. */
+.site-navbar-blog {
+  position: absolute;
+  top: 34px;
+  right: calc(var(--site-menu-toggle-right) + var(--site-menu-toggle-size) + 28px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: var(--site-menu-toggle-size);
+  color: rgba(65, 65, 65, 0.9);
+  font-size: 1.05rem;
+  line-height: 1;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: opacity 0.18s ease;
+}
+
+.site-navbar-blog:hover {
+  opacity: 0.6;
+}
+
+.site-navbar-blog:focus-visible {
+  outline: 2px solid rgba(95, 103, 114, 0.24);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
 .site-menu-toggle {
   position: absolute;
   top: 34px;
@@ -400,7 +427,7 @@
   margin: 28px 0 0;
   padding: 0;
   justify-content: center;
-  gap: 14px;
+  gap: 22px;
 }
 
 .footer-social {
@@ -408,47 +435,26 @@
 }
 
 .footer-social-link {
-  position: relative;
-  background: var(--color-bg);
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  font-size: 18px;
   display: inline-flex;
   justify-content: center;
   align-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 22px;
   color: rgba(65, 65, 65, 0.82);
   text-decoration: none;
-  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition: opacity 0.18s ease;
 }
 
-.footer-social-tooltip {
-  position: absolute;
-  top: 0;
-  font-size: 14px;
-  background: var(--color-bg);
-  color: #fff;
-  padding: 5px 8px;
-  border-radius: 5px;
-  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  white-space: nowrap;
+.footer-social-link:hover {
+  opacity: 0.6;
 }
 
-.footer-social-tooltip::before {
-  position: absolute;
-  content: "";
-  height: 8px;
-  width: 8px;
-  background: var(--color-bg);
-  bottom: -3px;
-  left: 50%;
-  transform: translate(-50%) rotate(45deg);
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+.footer-social-link:focus-visible {
+  outline: 2px solid rgba(95, 103, 114, 0.24);
+  outline-offset: 4px;
+  border-radius: 6px;
 }
 
 @media (max-width: 860px) {
@@ -500,6 +506,12 @@
     top: 30px;
     width: var(--site-menu-toggle-size);
     height: var(--site-menu-toggle-size);
+  }
+
+  .site-navbar-blog {
+    top: 30px;
+    right: calc(var(--site-menu-toggle-right) + var(--site-menu-toggle-size) + 20px);
+    font-size: 1rem;
   }
 
   .site-drawer {

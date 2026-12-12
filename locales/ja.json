@@ -7,14 +7,14 @@
   },
   "nav": {
     "home": "Home",
-    "lab": "Lab",
-    "notes": "Notes",
+    "lab": "Projects",
+    "notes": "Blog",
     "contact": "Contact me"
   },
   "navSub": {
     "home": "ホーム",
-    "lab": "実験室",
-    "notes": "メモ",
+    "lab": "プロジェクト",
+    "notes": "ブログ",
     "contact": "連絡先"
   },
   "menu": {
@@ -54,34 +54,37 @@
     },
     "sections": {
       "timeline": {
-        "title": "Timeline",
-        "subtitle": "タイムライン",
+        "title": "Posts",
+        "subtitle": "投稿",
         "scrollHint": "したにもあるよ〜"
       },
       "lab": {
-        "title": "Lab",
-        "placeholder": "プロジェクトの実験や制作物はここに置きます。",
+        "title": "Projects",
         "slideHint": "みぎにもあるよ〜",
-        "seeMore": "もっとみる"
+        "links": {
+          "page": "プロジェクトページ",
+          "code": "ソースコード",
+          "paper": "論文"
+        },
+        "coverAlt": "{title} カバー",
+        "seeMore": "すべてのプロジェクトを見る"
       },
       "notes": {
-        "title": "Notes",
+        "title": "Blog",
         "placeholder": "文章、考えごと、小さな更新はここに置きます。",
         "slideHint": "みぎにもあるよ〜",
         "seeMore": "もっとみる"
+      },
+      "articles": {
+        "title": "Articles",
+        "subtitle": "記事"
       }
     }
   },
-  "labPage": {
-    "title": "cat3lee Lab",
-    "eyebrow": "cat3lee",
-    "heading": "Lab",
-    "subtitle": "実験、プロトタイプ、制作中のものを置くための場所です。"
-  },
   "notesPage": {
-    "title": "cat3lee Notes",
-    "categories": "Notes のカテゴリ",
-    "heading": "Notes",
+    "title": "cat3lee Blog",
+    "categories": "Blog のカテゴリ",
+    "heading": "Blog",
     "tabs": {
       "all": "すべて",
       "diary": "日記"
@@ -97,5 +100,9 @@
     "loadError": "この投稿を読み込めませんでした。",
     "translatedNotice": "このページは翻訳です",
     "viewOriginal": "原文を見る"
+  },
+  "labPage": {
+    "title": "cat3lee Projects",
+    "heading": "Projects"
   }
 }

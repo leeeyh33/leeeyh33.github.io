@@ -377,13 +377,16 @@
     margin-top: 40px;
   }
 
+  /* On phones there is no margin to hang the arrow in, so it sits inline before the title. */
   .notes-header .page-back-button {
-    left: -2px;
-    transform: translate(-100%, -50%);
+    position: static;
+    flex: 0 0 auto;
+    margin-right: 10px;
+    transform: none;
   }
 
   .notes-header .page-back-button:hover {
-    transform: translate(calc(-100% - 1px), -50%);
+    transform: translateX(-1px);
   }
 
   .notes-collection-page .note-card-link {

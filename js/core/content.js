@@ -4,13 +4,14 @@ const COLLECTION_URLS = {
   notes: "./data/notes.json",
   lab: "./data/lab.json",
   timeline: "./data/timeline.json",
+  articles: "./data/articles.json",
 };
 
 const cache = new Map();
 
 const fetchJson = (url) => {
   if (!cache.has(url)) {
-    const request = fetch(url)
+    const request = fetch(url, { cache: "no-cache" })
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Failed to load ${url}`);
@@ -73,7 +74,7 @@ export const loadPostMarkdown = async (slug, locale, originalLocale) => {
   candidates.push({ url: `./posts/${slug}.md`, isTranslated: false });
 
   for (const candidate of candidates) {
-    const response = await fetch(candidate.url);
+    const response = await fetch(candidate.url, { cache: "no-cache" });
 
     if (response.ok) {
       return { markdown: await response.text(), isTranslated: candidate.isTranslated };

@@ -7,14 +7,14 @@
   },
   "nav": {
     "home": "Home",
-    "lab": "Lab",
-    "notes": "Notes",
+    "lab": "Projects",
+    "notes": "Blog",
     "contact": "Contact me"
   },
   "navSub": {
     "home": "홈",
-    "lab": "실험실",
-    "notes": "노트",
+    "lab": "프로젝트",
+    "notes": "블로그",
     "contact": "연락처"
   },
   "menu": {
@@ -54,34 +54,37 @@
     },
     "sections": {
       "timeline": {
-        "title": "Timeline",
-        "subtitle": "타임라인",
+        "title": "Posts",
+        "subtitle": "게시물",
         "scrollHint": "아래에도 있어요~"
       },
       "lab": {
-        "title": "Lab",
-        "placeholder": "프로젝트 실험과 작업물을 여기에 둘 예정입니다.",
+        "title": "Projects",
         "slideHint": "오른쪽에도 있어요~",
-        "seeMore": "더 보기"
+        "links": {
+          "page": "프로젝트 페이지",
+          "code": "소스 코드",
+          "paper": "논문"
+        },
+        "coverAlt": "{title} 커버",
+        "seeMore": "전체 프로젝트 보기"
       },
       "notes": {
-        "title": "Notes",
+        "title": "Blog",
         "placeholder": "글, 생각, 작은 업데이트를 여기에 둘 예정입니다.",
         "slideHint": "오른쪽에도 있어요~",
         "seeMore": "더 보기"
+      },
+      "articles": {
+        "title": "Articles",
+        "subtitle": "아티클"
       }
     }
   },
-  "labPage": {
-    "title": "cat3lee Lab",
-    "eyebrow": "cat3lee",
-    "heading": "Lab",
-    "subtitle": "실험, 프로토타입, 제작 중인 것들을 두는 공간입니다."
-  },
   "notesPage": {
-    "title": "cat3lee Notes",
-    "categories": "Notes 카테고리",
-    "heading": "Notes",
+    "title": "cat3lee Blog",
+    "categories": "Blog 카테고리",
+    "heading": "Blog",
     "tabs": {
       "all": "전체",
       "diary": "일기"
@@ -97,5 +100,9 @@
     "loadError": "이 게시글을 불러오지 못했습니다.",
     "translatedNotice": "이 페이지는 번역본입니다",
     "viewOriginal": "원문 보기"
+  },
+  "labPage": {
+    "title": "cat3lee Projects",
+    "heading": "Projects"
   }
 }

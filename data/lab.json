@@ -1,68 +1,89 @@
 [
   {
-    "slug": "placeholder-1",
+    "slug": "placeholder-a",
+    "date": "2026-06-01",
+    "cover": "",
     "title": {
-      "zh": "佔位項目 1",
-      "en": "Placeholder 1",
-      "ja": "プレースホルダー 1",
-      "ko": "플레이스홀더 1"
+      "zh": "專案標題佔位 A",
+      "en": "Project Title Placeholder A",
+      "ja": "プロジェクト名プレースホルダー A",
+      "ko": "프로젝트 제목 자리표시자 A"
     },
-    "date": "2025-04-21",
-    "author": "cat3lee",
-    "originalLocale": "zh",
-    "category": "placeholder",
-    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "佔位內容。",
-      "en": "Placeholder.",
-      "ja": "仮のテキスト。",
-      "ko": "임시 텍스트."
+      "zh": "這裡放一兩句話的專案簡介，說明做了什麼、解決什麼問題。",
+      "en": "One or two sentences about the project go here: what it is and what it does.",
+      "ja": "ここにプロジェクトの短い説明が入ります。何を作ったか、何を解決するかを書きます。",
+      "ko": "여기에 프로젝트에 대한 한두 문장의 설명이 들어갑니다. 무엇을 만들었고 무엇을 해결하는지 적습니다."
     },
-    "status": "placeholder",
-    "highlightOrder": 1
+    "links": [
+      {
+        "type": "code",
+        "url": "#lab"
+      }
+    ]
   },
   {
-    "slug": "placeholder-2",
+    "slug": "placeholder-b",
+    "date": "2026-02-01",
+    "cover": "",
     "title": {
-      "zh": "佔位項目 2",
-      "en": "Placeholder 2",
-      "ja": "プレースホルダー 2",
-      "ko": "플레이스홀더 2"
+      "zh": "專案標題佔位 B",
+      "en": "Project Title Placeholder B",
+      "ja": "プロジェクト名プレースホルダー B",
+      "ko": "프로젝트 제목 자리표시자 B"
     },
-    "date": "2025-03-09",
-    "author": "cat3lee",
-    "originalLocale": "zh",
-    "category": "placeholder",
-    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "佔位內容。",
-      "en": "Placeholder.",
-      "ja": "仮のテキスト。",
-      "ko": "임시 텍스트."
+      "zh": "這裡放一兩句話的專案簡介，說明做了什麼、解決什麼問題。",
+      "en": "One or two sentences about the project go here: what it is and what it does.",
+      "ja": "ここにプロジェクトの短い説明が入ります。何を作ったか、何を解決するかを書きます。",
+      "ko": "여기에 프로젝트에 대한 한두 문장의 설명이 들어갑니다. 무엇을 만들었고 무엇을 해결하는지 적습니다."
     },
-    "status": "placeholder",
-    "highlightOrder": 2
+    "links": []
   },
   {
-    "slug": "placeholder-3",
+    "slug": "placeholder-c",
+    "date": "2025-10-01",
+    "cover": "",
     "title": {
-      "zh": "佔位項目 3",
-      "en": "Placeholder 3",
-      "ja": "プレースホルダー 3",
-      "ko": "플레이스홀더 3"
+      "zh": "專案標題佔位 C",
+      "en": "Project Title Placeholder C",
+      "ja": "プロジェクト名プレースホルダー C",
+      "ko": "프로젝트 제목 자리표시자 C"
     },
-    "date": "2025-02-02",
-    "author": "cat3lee",
-    "originalLocale": "zh",
-    "category": "placeholder",
-    "cover": "/assets/images/daikanyama-walk/IMG_3070.jpg",
     "description": {
-      "zh": "佔位內容。",
-      "en": "Placeholder.",
-      "ja": "仮のテキスト。",
-      "ko": "임시 텍스트."
+      "zh": "這裡放一兩句話的專案簡介，說明做了什麼、解決什麼問題。",
+      "en": "One or two sentences about the project go here: what it is and what it does.",
+      "ja": "ここにプロジェクトの短い説明が入ります。何を作ったか、何を解決するかを書きます。",
+      "ko": "여기에 프로젝트에 대한 한두 문장의 설명이 들어갑니다. 무엇을 만들었고 무엇을 해결하는지 적습니다."
     },
-    "status": "placeholder",
-    "highlightOrder": 3
+    "links": [
+      {
+        "type": "code",
+        "url": "#lab"
+      }
+    ]
+  },
+  {
+    "slug": "placeholder-d",
+    "date": "2025-03-01",
+    "cover": "",
+    "title": {
+      "zh": "專案標題佔位 D",
+      "en": "Project Title Placeholder D",
+      "ja": "プロジェクト名プレースホルダー D",
+      "ko": "프로젝트 제목 자리표시자 D"
+    },
+    "description": {
+      "zh": "這裡放一兩句話的專案簡介，說明做了什麼、解決什麼問題。",
+      "en": "One or two sentences about the project go here: what it is and what it does.",
+      "ja": "ここにプロジェクトの短い説明が入ります。何を作ったか、何を解決するかを書きます。",
+      "ko": "여기에 프로젝트에 대한 한두 문장의 설명이 들어갑니다. 무엇을 만들었고 무엇을 해결하는지 적습니다."
+    },
+    "links": [
+      {
+        "type": "code",
+        "url": "#lab"
+      }
+    ]
   }
 ]

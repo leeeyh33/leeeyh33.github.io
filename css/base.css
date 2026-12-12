@@ -95,7 +95,6 @@ button {
 .note-card-category,
 .home-polaroid-category,
 .post-category-tag,
-.footer-social-tooltip,
 .section-placeholder,
 .post-meta-note,
 .notes-tab,
@@ -112,7 +111,7 @@ html[lang="zh-Hant"] body {
 }
 
 html[lang="ja"] body {
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
 }
 
 html[lang="ko"] body {

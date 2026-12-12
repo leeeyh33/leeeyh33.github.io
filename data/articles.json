@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "placeholder-A",
+    "date": "2026-12-01",
+    "url": "#",
+    "title": {
+      "zh": "文章標題佔位 A",
+      "en": "Article Title Placeholder A",
+      "ja": "記事タイトルのプレースホルダー A",
+      "ko": "아티클 제목 자리표시자 A"
+    }
+  },
+  {
+    "slug": "placeholder-B",
+    "date": "2026-11-15",
+    "url": "#",
+    "title": {
+      "zh": "文章標題佔位 B",
+      "en": "Article Title Placeholder B",
+      "ja": "記事タイトルのプレースホルダー B",
+      "ko": "아티클 제목 자리표시자 B"
+    }
+  },
+  {
+    "slug": "placeholder-C",
+    "date": "2026-10-20",
+    "url": "#",
+    "title": {
+      "zh": "文章標題佔位 C",
+      "en": "Article Title Placeholder C",
+      "ja": "記事タイトルのプレースホルダー C",
+      "ko": "아티클 제목 자리표시자 C"
+    }
+  },
+  {
+    "slug": "placeholder-D",
+    "date": "2026-09-05",
+    "url": "#",
+    "title": {
+      "zh": "文章標題佔位 D",
+      "en": "Article Title Placeholder D",
+      "ja": "記事タイトルのプレースホルダー D",
+      "ko": "아티클 제목 자리표시자 D"
+    }
+  }
+]
