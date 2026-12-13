@@ -21,6 +21,7 @@ Re-run this script after adding content with new characters; the result is alway
 """
 import argparse
 import concurrent.futures
+import hashlib
 import io
 import re
 import sys
@@ -243,6 +244,11 @@ def unicode_range(chars):
     return ", ".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in parts)
 
 
+def file_version(file):
+    # Content hash for the ?v= query, so a rebuilt font file is never mixed with a cached old one.
+    return hashlib.sha1((OUT_FONTS / file).read_bytes()).hexdigest()[:8]
+
+
 def face(family, weight, file, chars, style="normal", variable_range=None):
     weight_value = variable_range or str(weight)
     return (
@@ -251,7 +257,7 @@ def face(family, weight, file, chars, style="normal", variable_range=None):
         f"  font-style: {style};\n"
         f"  font-weight: {weight_value};\n"
         "  font-display: swap;\n"
-        f'  src: url("../assets/fonts/{file}") format("woff2");\n'
+        f'  src: url("../assets/fonts/{file}?v={file_version(file)}") format("woff2");\n'
         f"  unicode-range: {unicode_range(chars)};\n"
         "}\n"
     )

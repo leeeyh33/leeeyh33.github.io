@@ -109,6 +109,33 @@ export const initNavigation = () => {
   // Browsers restore pages from the back/forward cache with the drawer state intact.
   window.addEventListener("pageshow", closeDrawer);
 
+  // The logo on an inner page returns to the home page where you left it, when you came from there:
+  // going back in history lets the browser (and home.js) restore the scroll position.
+  document.addEventListener("click", (event) => {
+    const brand = event.target.closest(".site-navbar-brand, .site-drawer-brand");
+
+    if (!brand || event.metaKey || event.ctrlKey || event.shiftKey || window.history.length <= 1) {
+      return;
+    }
+
+    const isHomePath = (path) => path === "/" || /\/index\.html$/.test(path);
+
+    if (isHomePath(window.location.pathname) || !document.referrer) {
+      return;
+    }
+
+    try {
+      const referrer = new URL(document.referrer);
+
+      if (referrer.origin === window.location.origin && isHomePath(referrer.pathname)) {
+        event.preventDefault();
+        window.history.back();
+      }
+    } catch (error) {
+      // fall back to the normal link
+    }
+  });
+
   // The round "back" button on Notes / Lab / Post pages goes back in history when it can.
   document.addEventListener("click", (event) => {
     const backButton = event.target.closest(".page-back-button");

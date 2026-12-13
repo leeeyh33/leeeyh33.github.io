@@ -1205,8 +1205,8 @@
   }
 }
 
-/* Projects page only: everything below the white block is one grey area, footer included. */
-body:has(.lab-page) .site-footer {
+/* Projects and Blog pages: the footer is a grey area directly under the white content. */
+body:has(.blog-page) .site-footer {
   margin-top: 0;
   background: var(--color-bg-soft);
 }
@@ -1247,27 +1247,44 @@ body:has(.lab-page) .site-footer {
   border-top: 1px solid rgba(65, 65, 65, 0.14);
 }
 
-/* The hovered row gets a heavier dark rule along its bottom edge. */
+/* Hover: the left rule runs down from the top, then the bottom rule runs out from the left. */
+.article-row::before,
 .article-row::after {
   content: "";
   position: absolute;
+  background: var(--color-text);
+  pointer-events: none;
+}
+
+.article-row::before {
+  top: 0;
+  bottom: 0;
+  left: -16px;
+  width: 1.5px;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.16s ease-out;
+}
+
+.article-row::after {
   right: 0;
   bottom: -1px;
   left: 0;
-  height: 2px;
-  background: var(--color-text);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
+  height: 1.5px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-out;
+}
+
+.article-row:hover::before,
+.article-row:focus-within::before {
+  transform: scaleY(1);
 }
 
 .article-row:hover::after,
 .article-row:focus-within::after {
-  opacity: 1;
-}
-
-.article-row:last-child {
-  border-bottom: 1px solid rgba(65, 65, 65, 0.14);
+  transform: scaleX(1);
+  transition-delay: 0.1s;
 }
 
 .article-link {
@@ -1279,18 +1296,16 @@ body:has(.lab-page) .site-footer {
   padding: 26px 16px;
   color: var(--color-text);
   text-decoration: none;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .article-link:hover,
 .article-link:focus-visible {
   background: var(--color-bg-soft);
-  box-shadow: inset 2px 0 0 var(--color-text);
 }
 
 .article-link:active {
   background: rgba(65, 65, 65, 0.1);
-  box-shadow: inset 2px 0 0 var(--color-text);
 }
 
 .article-date {
@@ -1310,4 +1325,127 @@ body:has(.lab-page) .site-footer {
     grid-template-columns: 1fr;
     gap: 6px;
   }
+}
+
+/* Blog page: the short note between Posts and Writing. */
+.blog-about-text {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1rem;
+  line-height: 2.1;
+  white-space: pre-line;
+}
+
+/* Chinese and Japanese read top-to-bottom, columns running right to left. */
+html[lang="zh-Hant"] .blog-about,
+html[lang="ja"] .blog-about {
+  display: flex;
+  justify-content: center;
+}
+
+html[lang="zh-Hant"] .blog-about-text,
+html[lang="ja"] .blog-about-text {
+  writing-mode: vertical-rl;
+  height: max-content;
+  line-height: 2.2;
+  text-align: start;
+}
+
+@media (max-width: 600px) {
+  html[lang="zh-Hant"] .blog-about-text,
+  html[lang="ja"] .blog-about-text {
+    font-size: 0.85rem;
+    line-height: 1.9;
+  }
+}
+
+/* Blog page: the note between Posts and Writing sits on a full-width grey band. */
+.blog-page .blog-about {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 72px clamp(24px, 5vw, 80px);
+  box-sizing: border-box;
+  background: var(--color-bg-soft);
+}
+
+/* The note is printed on a sheet of soft paper with a thin border, centred on the grey band. */
+.blog-page .blog-about {
+  display: flex;
+  justify-content: center;
+}
+
+.blog-page .blog-about-text {
+  max-width: 100%;
+  padding: 40px 48px;
+  box-sizing: border-box;
+  border: 2px solid #D6D4CC;
+  border-radius: 4px;
+  background: #FBFAF8;
+}
+
+@media (max-width: 600px) {
+  .blog-page .blog-about-text {
+    padding: 28px 24px;
+  }
+}
+
+/* English and Korean read from the left edge; the first line of the note is set larger in every language. */
+html[lang="en"] .blog-about-text,
+html[lang="ko"] .blog-about-text {
+  text-align: left;
+}
+
+.blog-about-lead {
+  font-size: 1.35em;
+  font-weight: 600;
+}
+
+/* Japanese: a few very long lines would stretch the sheet, so cap its height and let those lines wrap into a second column. */
+html[lang="ja"] .blog-page .blog-about-text {
+  height: calc(24em + 80px);
+}
+
+@media (max-width: 600px) {
+  html[lang="ja"] .blog-page .blog-about-text {
+    height: calc(24em + 56px);
+  }
+}
+
+/* "Also read in ..." sits under the sheet, centred on the grey band. */
+.blog-page .blog-about {
+  flex-direction: column;
+  align-items: center;
+}
+
+.blog-page .blog-about .intro-read-in {
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* Vertical sheets: the column leading adds air on the left and right, so trim the side padding to look even. */
+html[lang="zh-Hant"] .blog-page .blog-about-text,
+html[lang="ja"] .blog-page .blog-about-text {
+  padding: 44px 36px;
+}
+
+html[lang="zh-Hant"] .blog-page .blog-about-text {
+  height: max-content;
+}
+
+@media (max-width: 600px) {
+  html[lang="zh-Hant"] .blog-page .blog-about-text,
+  html[lang="ja"] .blog-page .blog-about-text {
+    padding: 28px 22px;
+  }
+}
+
+/* Chinese on the sheet uses the same character spacing as Japanese. */
+html[lang="zh-Hant"] .blog-page .blog-about-text {
+  letter-spacing: 0.18em;
+}
+
+/* The "also read in" line is small print: keep its letter-spacing tight in every language. */
+.blog-page .blog-about .intro-read-in,
+.blog-page .blog-about .intro-read-in * {
+  letter-spacing: 0.04em;
 }

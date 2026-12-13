@@ -43,14 +43,13 @@
   "home": {
     "intro": {
       "label": "About",
-      "heading": "Hi, I'm Ivan Lee.",
-      "line1": "I'm from Shenzhen, and I'm currently studying Computing Science in Canada,\nwith an interest in avionics and flight control systems.",
-      "line2": "In my spare time, I enjoy playing the piano,\nlistening to classical music, playing tennis,\nsailing, and flight simulation.\nI'm interested in both aviation and sailing.",
-      "line3": "I absolutely love dogs, especially Maltese.\nOh, and Maltese are not stuffed toys.",
+      "heading": "Yanhong (Ivan) Li",
+      "line1": "I'm an undergraduate student studying Computing Science at Simon Fraser University (SFU) in Canada.",
+      "line2": "My technical interests lie in embedded systems, avionics, flight control, and simulation. I'm particularly interested in the intersection of software engineering and physical systems.",
+      "line3": "I like eating ice cubes and own a personal ice maker.",
       "readInPrefix": "Read in",
-      "line4": "I also really like chewing ice.\nI own a personal ice maker.",
-      "line5": "This is where I keep track of what I'm working on,\nalong with a few random thoughts.",
-      "iceMakerLabel": "Frigidaire ice maker, opens the Costco product page"
+      "iceMakerLabel": "Frigidaire ice maker, opens the Costco product page",
+      "line4": "This website documents my personal projects."
     },
     "sections": {
       "timeline": {
@@ -76,7 +75,7 @@
         "seeMore": "see more"
       },
       "articles": {
-        "title": "Articles",
+        "title": "Writing",
         "subtitle": ""
       }
     }
@@ -104,5 +103,13 @@
   "labPage": {
     "title": "cat3lee Projects",
     "heading": "Projects"
+  },
+  "blogPage": {
+    "aboutLead": "Hi, I'm Ivan Lee.",
+    "about": "I'm from Shenzhen and currently live in Canada.\nI like playing the piano and listening to classical music,\nand I enjoy tennis, sailing, and flight simulation.\nI've had a long-standing interest in the sky and the sea.\nI love dogs, especially Maltese.\nOh, and a Maltese is not a stuffed toy.\nAlso, I really like eating ice cubes,\nand I own a personal ice maker.\nThere's no particular theme here,\njust a place to collect little pieces of daily life,\nand the scattered thoughts that come up now and then.\nDogmen. 🙏"
+  },
+  "awayTitle": {
+    "where": "Huh? Where'd u go...",
+    "welcome": "Yay, you're back!"
   }
 }

@@ -43,14 +43,13 @@
   "home": {
     "intro": {
       "label": "自我介紹",
-      "heading": "你好，我是 Ivan Lee。",
-      "line1": "我來自深圳，目前在加拿大修讀計算機科學，\n對航空電子與飛行控制系統感興趣。",
-      "line2": "平時喜歡彈鋼琴、聽古典音樂，\n也喜歡打網球、帆船和飛行模擬。\n對航空和航海都有興趣。",
-      "line3": "我非常喜歡狗狗，尤其是馬爾濟斯。\n哦，對了，馬爾濟斯不是毛絨玩具。",
+      "heading": "Yanhong (Ivan) Li　李彥宏",
+      "line1": "我是加拿大西蒙菲莎大學（SFU）計算機科學系的本科生。",
+      "line2": "我的技術興趣在嵌入式系統、航空電子、飛行控制與模擬，尤其是軟體工程與實體系統交會的地方。",
+      "line3": "我喜歡吃冰塊，並且擁有一台私人製冰機。",
       "readInPrefix": "也可閱讀",
-      "line4": "另外，我很喜歡吃冰塊，\n並且擁有一台私人製冰機。",
-      "line5": "這裡用來記錄我正在做的事，\n以及一些零散的想法。",
-      "iceMakerLabel": "Frigidaire 製冰機，前往 Costco 商品頁"
+      "iceMakerLabel": "Frigidaire 製冰機，前往 Costco 商品頁",
+      "line4": "這個網站記錄我個人的專案。"
     },
     "sections": {
       "timeline": {
@@ -76,8 +75,8 @@
         "seeMore": "還有更多"
       },
       "articles": {
-        "title": "Articles",
-        "subtitle": "文章"
+        "title": "Writing",
+        "subtitle": "記事"
       }
     }
   },
@@ -104,5 +103,13 @@
   "labPage": {
     "title": "cat3lee Projects",
     "heading": "Projects"
+  },
+  "blogPage": {
+    "aboutLead": "你好，我是 Ivan Lee。",
+    "about": "我來自深圳，目前生活在加拿大。\n平時喜歡彈鋼琴、聽古典音樂，\n也喜歡打網球、帆船和飛行模擬。\n對天空和海洋有著長久的興趣。\n我非常喜歡狗狗，尤其是馬爾濟斯。\n哦，對了，馬爾濟斯不是毛絨玩具。\n另外，我很喜歡吃冰塊，\n並且擁有一台私人製冰機。\n這裡沒有特定的主題，\n只是用來收藏一些生活的片段，\n以及偶爾浮現的零散想法。\n狗門。🙏"
+  },
+  "awayTitle": {
+    "where": "咦？人呢...",
+    "welcome": "啊！回來啦！"
   }
 }

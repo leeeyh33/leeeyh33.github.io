@@ -129,9 +129,9 @@ const HOME_PROJECT_LIMIT = 4;
 
 // limit = how many projects to show (the home page shows 4, the Projects page shows all).
 export const mountProjects = (container, limit = Infinity) => {
-  mountSection(container, "lab", (target, items) => renderLab(target, items, limit));
+  return mountSection(container, "lab", (target, items) => renderLab(target, items, limit));
 };
 
 export const initHomeHighlights = () => {
-  mountProjects(document.querySelector("#home-lab-highlight"), HOME_PROJECT_LIMIT);
+  return mountProjects(document.querySelector("#home-lab-highlight"), HOME_PROJECT_LIMIT);
 };
